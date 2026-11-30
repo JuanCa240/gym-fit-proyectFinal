@@ -1,11 +1,12 @@
 import { Component, inject, HostListener } from '@angular/core';
-import { RouterLink, Router } from '@angular/router';
+import { RouterLink, Router, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
+import { MembershipService } from '../../../core/services/membership.service';
 
 @Component({
     selector: 'app-navbar',
     standalone: true,
-    imports: [RouterLink],
+    imports: [RouterLink, RouterLinkActive],
     templateUrl: './navbar.html',
     styleUrl: './navbar.css'
 })
@@ -17,6 +18,7 @@ export class Navbar {
 
     private readonly authService = inject(AuthService);
     private readonly router = inject(Router);
+    private readonly membershipService = inject(MembershipService);
 
 
     // ==========================================
@@ -25,6 +27,9 @@ export class Navbar {
 
     // Signal que contiene el usuario autenticado.
     readonly user = this.authService.user;
+    
+    // Membresía activa del usuario autenticado.
+    readonly membership = this.membershipService.membership;
 
     // Indica si el menú móvil está abierto.
     menuOpen: boolean = false;

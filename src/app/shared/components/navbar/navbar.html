@@ -29,7 +29,6 @@
         <span></span>
     </button>
 
-
     <!-- Menú de navegación -->
     <nav
         id="main-navigation"
@@ -38,6 +37,7 @@
         aria-label="Navegación principal"
     >
 
+        <!-- Acceso a los planes -->
         <a
             routerLink="/"
             fragment="planes"
@@ -46,11 +46,39 @@
             Planes
         </a>
 
-        <a href="#terminos" (click)="closeMenu()">
+        <!-- Disponible únicamente con membresía activa -->
+        @if (membership()) {
+
+            <a
+                routerLink="/rutinas"
+                routerLinkActive="active-link"
+                ariaCurrentWhenActive="page"
+                (click)="closeMenu()"
+            >
+                <i
+                    class="fa-solid fa-dumbbell"
+                    aria-hidden="true"
+                ></i>
+
+                Rutinas
+
+            </a>
+
+        }
+
+        <!-- Términos y condiciones -->
+        <a
+            href="#terminos"
+            (click)="closeMenu()"
+        >
             Términos
         </a>
 
-        <a href="#contacto" (click)="closeMenu()">
+        <!-- Información de contacto -->
+        <a
+            href="#contacto"
+            (click)="closeMenu()"
+        >
             Contacto
         </a>
 

@@ -1,0 +1,360 @@
+<section class="routines">
+
+    <h1>Personaliza tu rutina</h1>
+
+    <p class="routines-description">
+        Explora, selecciona y organiza tus ejercicios.
+    </p>
+
+    <div class="routine-builder">
+
+        <!-- ======================================
+             BIBLIOTECA DE EJERCICIOS
+             ====================================== -->
+
+        <section class="exercise-library">
+
+            <h2>
+                <i class="fa-solid fa-dumbbell"></i>
+                Biblioteca de ejercicios
+            </h2>
+
+            <!-- Buscador -->
+            <div class="exercise-search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="search"
+                    placeholder="Buscar ejercicio..."
+                    aria-label="Buscar ejercicio"
+                    [(ngModel)]="searchTerm"
+                >
+
+            </div>
+
+            <!-- Filtro muscular -->
+            <select
+                class="muscle-filter"
+                aria-label="Filtrar por zona corporal"
+                [(ngModel)]="selectedMuscle"
+            >
+
+                <option value="all">
+                    Todos los grupos musculares
+                </option>
+
+                @for (muscle of muscleGroups; track muscle) {
+
+                    <option [value]="muscle">
+                        {{ muscle }}
+                    </option>
+
+                }
+
+            </select>
+
+            <p class="exercise-counter">
+                {{ filteredExercises.length }} ejercicios disponibles
+            </p>
+
+            @if (loading) {
+
+                <p class="loading-message" role="status">
+                    Cargando ejercicios...
+                </p>
+
+            } @else if (errorMessage) {
+
+                <div class="error-message">
+
+                    <p>{{ errorMessage }}</p>
+
+                    <button
+                        class="btn-retry"
+                        type="button"
+                        (click)="loadExercises()"
+                    >
+                        Reintentar
+                    </button>
+
+                </div>
+
+            } @else {
+
+                <div
+                    class="library-list"
+                    cdkDropList
+                    id="library"
+                    [cdkDropListData]="filteredExercises"
+                    [cdkDropListConnectedTo]="routineIds"
+                    [cdkDropListSortingDisabled]="true"
+                >
+
+                    @for (
+                        exercise of filteredExercises;
+                        track exercise.exerciseId
+                    ) {
+
+                        <article
+                            class="library-card"
+                            cdkDrag
+                            [cdkDragData]="exercise"
+                        >
+
+                            <img
+                                [src]="exercise.gifUrl"
+                                [alt]="exercise.name"
+                                loading="lazy"
+                                draggable="false"
+                                (error)="handleImageError($event)"
+                            >
+
+                            <div class="library-information">
+
+                                <h3>{{ exercise.name }}</h3>
+
+                                <p>
+                                    {{ exercise.bodyParts.join(', ') }}
+                                </p>
+
+                                <select
+                                    #destination
+                                    aria-label="Seleccionar categoría"
+                                >
+
+                                    @for (
+                                        routine of routines;
+                                        track routine.id
+                                    ) {
+
+                                        <option [value]="routine.id">
+                                            {{ routine.name }}
+                                        </option>
+
+                                    }
+
+                                </select>
+
+                                <button
+                                    type="button"
+                                    class="btn-add"
+                                    (click)="addExercise(
+                                        exercise,
+                                        routines[destination.selectedIndex]
+                                    )"
+                                >
+                                    <i class="fa-solid fa-plus"></i>
+                                    Agregar
+                                </button>
+
+                            </div>
+
+                            <div class="drag-handle">
+
+                                <i class="fa-solid fa-grip-vertical"></i>
+
+                            </div>
+
+                        </article>
+
+                    } @empty {
+
+                        <p class="empty-message">
+                            No se encontraron ejercicios.
+                        </p>
+
+                    }
+
+                </div>
+
+            }
+
+        </section>
+
+        <!-- ======================================
+            PERSONALIZADOR DE RUTINAS
+        ====================================== -->
+
+        <section class="routine-workspace">
+
+            <h2>
+                <i class="fa-solid fa-clipboard-list"></i>
+                Mis rutinas
+            </h2>
+
+            <p class="workspace-description">
+                Arrastra los ejercicios a una categoría.
+            </p>
+
+            @for (routine of routines; track routine.id) {
+
+                <div class="routine-category">
+
+                    <div class="category-header">
+
+                        <h3>{{ routine.name }}</h3>
+
+                        <span>
+                            {{ routine.exercises.length }} ejercicios
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="routine-dropzone"
+                        cdkDropList
+                        cdkDropListOrientation="mixed"
+                        [id]="routine.id"
+                        [cdkDropListData]="routine.exercises"
+                        [cdkDropListConnectedTo]="routineIds"
+                        (cdkDropListDropped)="drop($event)"
+                    >
+
+                        @for (
+                            exercise of routine.exercises;
+                            track exercise.exerciseId;
+                            let index = $index
+                        ) {
+
+                            <article
+                                class="routine-exercise"
+                                cdkDrag
+                                [cdkDragData]="exercise"
+                            >
+
+                                <!-- Imagen o GIF del ejercicio -->
+                                <div class="routine-image">
+
+                                    <img
+                                        [src]="exercise.gifUrl"
+                                        [alt]="exercise.name"
+                                        loading="lazy"
+                                        draggable="false"
+                                        (error)="handleImageError($event)"
+                                    >
+
+                                    <!-- Indicador visual de arrastre -->
+                                    <div class="routine-drag-icon">
+
+                                        <i class="fa-solid fa-grip-vertical"></i>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- Información del ejercicio -->
+                                <div class="routine-information">
+
+                                    <h4>{{ exercise.name }}</h4>
+
+                                    <p class="routine-muscle">
+                                        {{ exercise.bodyParts.join(', ') }}
+                                    </p>
+
+                                    <!-- Acciones del ejercicio -->
+                                    <div class="exercise-actions">
+
+                                        <button
+                                            type="button"
+                                            aria-label="Subir ejercicio"
+                                            [disabled]="index === 0"
+                                            (click)="moveExercise(routine, index, -1)"
+                                        >
+                                            <i class="fa-solid fa-arrow-up"></i>
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            aria-label="Bajar ejercicio"
+                                            [disabled]="index === routine.exercises.length - 1"
+                                            (click)="moveExercise(routine, index, 1)"
+                                        >
+                                            <i class="fa-solid fa-arrow-down"></i>
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            class="btn-remove"
+                                            aria-label="Eliminar ejercicio"
+                                            (click)="removeExercise(routine, index)"
+                                        >
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                        } @empty {
+
+                            <div class="empty-dropzone">
+
+                                <i class="fa-solid fa-plus"></i>
+
+                                <p>Arrastra y suelta ejercicios aquí</p>
+
+                            </div>
+
+                        }
+
+                    </div>
+
+                </div>
+
+            }
+
+            
+            <div class="save-status" role="status">
+
+            @if (saveStatus === 'saved') {
+
+                <p class="save-success">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Cambios guardados automáticamente
+                </p>
+
+            } @else if (saveStatus === 'error') {
+
+                <p class="save-error">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                    No fue posible guardar los cambios
+
+                </p>
+
+            } @else {
+
+                <p>
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Tus rutinas se guardan automáticamente
+
+                </p>
+
+            }
+
+        </div>
+        </section>
+
+    </div>
+
+    <p class="api-attribution">
+
+        Datos proporcionados por
+
+        <a
+            href="https://oss.exercisedb.dev/"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            ExerciseDB — AscendAPI
+        </a>
+
+    </p>
+
+</section>
