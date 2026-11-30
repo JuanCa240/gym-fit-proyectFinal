@@ -207,3 +207,331 @@
     transform: none;
   }
 }
+
+/* ============================================
+   MENÚ DEL USUARIO AUTENTICADO
+   ============================================ */
+
+/* Contenedor del menú del usuario */
+.user-menu {
+    position: relative;
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+/* Botón principal del usuario */
+.btn-user {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    min-height: 44px;
+    max-width: 240px;
+    padding: 9px 18px;
+
+    box-sizing: border-box;
+
+    background: transparent;
+    border: 1px solid var(--yellow);
+    border-radius: 4px;
+
+    color: var(--yellow);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+/* Efecto al pasar el cursor */
+.btn-user:hover {
+    background-color: var(--yellow);
+    color: var(--bg);
+}
+
+/* Icono del usuario */
+.user-icon {
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+/* Nombre del usuario */
+.user-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis; /* un usuario podría registrar un nombre demasiado largo. Se reduce*/
+    white-space: nowrap;
+}
+
+/* Flecha del menú */
+.dropdown-arrow {
+    font-size: 11px;
+    flex-shrink: 0;
+
+    transition: transform 0.2s ease;
+}
+
+/* Rotación de la flecha */
+.dropdown-arrow.rotated {
+    transform: rotate(180deg);
+}
+
+
+/* ============================================
+   MENÚ DESPLEGABLE
+   ============================================ */
+
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+
+    width: 280px;
+    padding: 12px;
+
+    box-sizing: border-box;
+
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+
+    z-index: 12;
+
+    animation: dropdownAppear 0.2s ease;
+}
+
+/* Animación de aparición */
+@keyframes dropdownAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ============================================
+   INFORMACIÓN DEL USUARIO
+   ============================================ */
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 6px;
+}
+
+/* Avatar */
+.user-avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    background-color: rgba(255, 215, 0, 0.1);
+    border-radius: 50%;
+
+    color: var(--yellow);
+    font-size: 19px;
+}
+
+/* Nombre y correo */
+.user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    min-width: 0;
+}
+
+.user-details strong {
+    color: var(--text);
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+}
+
+.user-details small {
+    color: var(--muted);
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+/* Separador */
+.dropdown-divider {
+    height: 1px;
+    margin: 10px 0;
+
+    background-color: var(--border);
+}
+
+
+/* ============================================
+   BOTÓN CERRAR SESIÓN
+   ============================================ */
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 12px;
+
+    box-sizing: border-box;
+
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+
+    color: #ff5252;
+    font-family: inherit;
+    font-size: 13px;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.logout-btn:hover {
+    background-color: rgba(255, 82, 82, 0.1);
+}
+
+.logout-btn i {
+    font-size: 15px;
+}
+
+
+/* ============================================
+   ACCESIBILIDAD
+   ============================================ */
+
+.btn-user:focus-visible,
+.logout-btn:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 3px;
+}
+
+
+/* ============================================
+   RESPONSIVE DEL MENÚ DE USUARIO
+   ============================================ */
+
+@media (max-width: 768px) {
+
+    /* Oculta el menú cuando el hamburguesa está cerrado */
+    .user-menu {
+        display: none;
+    }
+
+    /* Muestra el menú dentro de la navegación móvil */
+    .user-menu.active {
+        display: block;
+
+        width: 100%;
+        order: 4;
+        margin-top: 8px;
+    }
+
+    /* Botón adaptado al ancho disponible */
+    .btn-user {
+        width: 100%;
+        max-width: none;
+    }
+
+    /* Desplegable integrado en el flujo móvil */
+    .user-dropdown {
+        position: static;
+
+        width: 100%;
+        margin-top: 10px;
+
+        box-shadow: none;
+    }
+
+}
+
+
+/* ============================================
+   REDUCCIÓN DE MOVIMIENTO
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .btn-user,
+    .dropdown-arrow,
+    .logout-btn {
+        transition: none;
+    }
+
+    .user-dropdown {
+        animation: none;
+    }
+
+}
+
+/* ============================================
+   ENLACE AL PERFIL
+   ============================================ */
+
+.profile-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 12px;
+
+    box-sizing: border-box;
+
+    border-radius: 6px;
+
+    color: var(--text);
+    font-size: 13px;
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.profile-link i {
+    color: var(--yellow);
+    font-size: 15px;
+}
+
+.profile-link:hover {
+    background-color: rgba(255, 215, 0, 0.08);
+    color: var(--yellow);
+}
+
+.profile-link:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .profile-link {
+        transition: none;
+    }
+
+}

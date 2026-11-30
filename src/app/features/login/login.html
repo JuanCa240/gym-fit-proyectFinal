@@ -15,8 +15,12 @@
         </div>
 
         <!-- Formulario de inicio de sesión -->
-        <form class="login-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()" (input)="message = ''"
->
+        <form
+            class="login-form"
+            [formGroup]="loginForm"
+            (ngSubmit)="onSubmit()"
+            (input)="!isSuccess && (message = '')"
+        >
 
            <!-- Correo electrónico -->
             <div class="form-group">
@@ -106,57 +110,76 @@
                     </button>
                 </div>
 
-            <!-- Validaciones dinámicas de la contraseña -->
+            <!-- Validación de contraseña obligatoria -->
             @if (loginForm.controls.password.touched ||
-                loginForm.controls.password.dirty) {
+                loginForm.controls.password.dirty
+            ) {
 
                 @if (loginForm.controls.password.hasError('required')) {
-
-                    <small class="error-message">
-                        La contraseña es obligatoria.
-                    </small>
-
-                } @else if (loginForm.controls.password.invalid) {
-
-                    <div class="password-requirements">
-
-                        <p>La contraseña debe contener:</p>
-
-                        <ul>
-                            @for (requirement of passwordRequirements;
-                                track requirement.label) {
-
-                                <li [class.valid]="requirement.valid">
-
-                                    <i
-                                        class="fa-solid"
-                                        [class.fa-check]="requirement.valid"
-                                        [class.fa-xmark]="!requirement.valid"
-                                        aria-hidden="true"
-                                    ></i>
-
-                                    {{ requirement.label }}
-
-                                </li>
-                            }
-                        </ul>
-                    </div>
+                    <small class="error-message"> La contraseña es obligatoria.</small>
                 }
             }
 
             </div>
 
             <!-- Botón de inicio de sesión -->
-            <button class="btn-submit" type="submit">
+            <button
+                class="btn-submit"
+                type="submit"
+                [disabled]="loginForm.invalid || isLoading || isSuccess"
+            >
 
-                Iniciar sesión
-                <i aria-hidden="true"></i>
+                @if (isLoading) {
 
+                    <i
+                        class="fa-solid fa-spinner fa-spin"
+                        aria-hidden="true"
+                    ></i>
+
+                    Iniciando sesión...
+
+                } @else {
+
+                    Iniciar sesión
+
+                    <i
+                        class="fa-solid fa-arrow-right"
+                        aria-hidden="true"
+                    ></i>
+                }
             </button>
 
-            <!-- Mensaje temporal de validación -->
+            <!-- Resultado del inicio de sesión -->
             @if (message) {
-                <p class="success-message" role="status"> {{ message }} </p>
+
+                <div
+                    class="feedback-message"
+                    [class.feedback-success]="isSuccess"
+                    [class.feedback-error]="!isSuccess"
+                    role="status"
+                >
+
+                    <i
+                        class="fa-solid"
+                        [class.fa-circle-check]="isSuccess"
+                        [class.fa-circle-exclamation]="!isSuccess"
+                        aria-hidden="true"
+                    ></i>
+
+                    <div>
+
+                        <p>{{ message }}</p>
+
+                        @if (isSuccess) {
+
+                            <small class="redirect-message">
+                                Redirigiendo a la página de inicio...
+                            </small>
+
+                        }
+
+                    </div>
+                </div>
             }
 
         </form>

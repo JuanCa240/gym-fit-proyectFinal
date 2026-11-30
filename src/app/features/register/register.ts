@@ -1,7 +1,9 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import {ReactiveFormsModule,FormGroup,FormControl,Validators,AbstractControl,ValidationErrors} from '@angular/forms';
-import {EMAIL_PATTERN,getPasswordRequirements,passwordValidator} from '../../core/validators/auth.validators';
+import {EMAIL_PATTERN,FULL_NAME_MIN_LENGTH,FULL_NAME_PATTERN,getPasswordRequirements,passwordValidator} from '../../core/validators/auth.validators';
+import { AuthService } from '../../core/services/auth.service';
+
 
 @Component({
     selector: 'app-register',
@@ -12,12 +14,18 @@ import {EMAIL_PATTERN,getPasswordRequirements,passwordValidator} from '../../cor
 })
 export class Register {
 
+     // Inyección de dependencias.
+    private readonly authService = inject(AuthService);
+    private readonly router = inject(Router);
+
     // Control de visibilidad de las contraseñas.
     showPassword: boolean = false;
     showConfirmPassword: boolean = false;
 
-    // Mensaje temporal de validación.
+    // Estado del formulario
     message: string = '';
+    isSuccess: boolean = false;
+    isLoading: boolean = false;
 
     // Formulario reactivo de registro.
     registerForm = new FormGroup({
@@ -25,8 +33,8 @@ export class Register {
         // Nombre completo.
         fullName: new FormControl('', [
             Validators.required,
-            Validators.minLength(3),
-            Validators.pattern(/^[\p{L}]+(?:[ '\-][\p{L}]+)*$/u)
+            Validators.minLength(FULL_NAME_MIN_LENGTH),
+            Validators.pattern(FULL_NAME_PATTERN)
         ]),
 
         // Correo electrónico.
@@ -80,22 +88,75 @@ export class Register {
         this.showPassword = !this.showPassword;
     }
 
-    // Alterna la visibilidad de la confirmación.
+    // Mostrar u ocultar confirmación.
     toggleConfirmPassword(): void {
         this.showConfirmPassword = !this.showConfirmPassword;
     }
 
     // Maneja el envío del formulario.
-    onSubmit(): void {
+    async onSubmit(): Promise<void> {
 
+         // Evita envíos simultáneos.
+        if (this.isLoading || this.isSuccess) {
+            return;
+        }
+
+        // Reinicia los mensajes.
         this.message = '';
+        this.isSuccess = false;
 
+        // Comprueba que el formulario sea válido.
         if (this.registerForm.invalid) {
             this.registerForm.markAllAsTouched();
             return;
         }
 
-        this.message = 'Formulario de registro validado correctamente.';
-    }
+        this.isLoading = true;
 
+        try {
+
+            // Obtiene los datos del formulario.
+            const { fullName, email, password } = this.registerForm.getRawValue();
+
+            // Registra el usuario mediante AuthService.
+            const result = await this.authService.register({
+
+                fullName: fullName || '',
+                email: email || '',
+                password: password || ''
+
+            });
+
+            // Actualiza el estado del registro.
+            this.message = result.message;
+            this.isSuccess = result.success;
+
+            // Si el registro fue exitoso.
+            if (result.success) {
+
+                this.registerForm.reset();
+
+                this.showPassword = false;
+                this.showConfirmPassword = false;
+
+                // Redirige al Login después de 2 segundos.
+                setTimeout(() => {
+
+                    this.router.navigate(['/login']);
+
+                }, 2000);
+            }
+
+        } catch {
+
+            // Maneja errores inesperados.
+            this.message = 'No fue posible completar el registro.';
+            this.isSuccess = false;
+
+        } finally {
+
+            // Finaliza el estado de carga.
+            this.isLoading = false;
+        }
+    }
 }

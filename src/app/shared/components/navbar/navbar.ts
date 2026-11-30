@@ -1,25 +1,120 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject, HostListener } from '@angular/core';
+import { RouterLink, Router } from '@angular/router';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
-  selector: 'app-navbar',
-  standalone: true,
-  imports: [RouterLink],
-  templateUrl: './navbar.html',
-  styleUrl: './navbar.css'
+    selector: 'app-navbar',
+    standalone: true,
+    imports: [RouterLink],
+    templateUrl: './navbar.html',
+    styleUrl: './navbar.css'
 })
 export class Navbar {
-    // Indica si el menú móvil está abierto o cerrado.
+
+    // ==========================================
+    // INYECCIÓN DE DEPENDENCIAS
+    // ==========================================
+
+    private readonly authService = inject(AuthService);
+    private readonly router = inject(Router);
+
+
+    // ==========================================
+    // ESTADO DEL NAVBAR
+    // ==========================================
+
+    // Signal que contiene el usuario autenticado.
+    readonly user = this.authService.user;
+
+    // Indica si el menú móvil está abierto.
     menuOpen: boolean = false;
 
-    // Alterna el estado del menú.
+    // Indica si el menú del usuario está abierto.
+    userMenuOpen: boolean = false;
+
+
+    // ==========================================
+    // MENÚ DE NAVEGACIÓN MÓVIL
+    // ==========================================
+
+    // Alterna el estado del menú móvil.
     toggleMenu(): void {
+
         this.menuOpen = !this.menuOpen;
+
+        // Cierra el menú del usuario.
+        this.closeUserMenu();
+
     }
 
-    // Cierra el menú al seleccionar una opción.
+    // Cierra los menús al seleccionar una opción.
     closeMenu(): void {
+
         this.menuOpen = false;
+        this.closeUserMenu();
+
+    }
+
+
+    // ==========================================
+    // MENÚ DEL USUARIO
+    // ==========================================
+
+    // Alterna el menú desplegable del usuario.
+    toggleUserMenu(): void {
+
+        this.userMenuOpen = !this.userMenuOpen;
+
+    }
+
+    // Cierra el menú desplegable del usuario.
+    closeUserMenu(): void {
+
+        this.userMenuOpen = false;
+
+    }
+
+    // Cierra el menú al hacer clic fuera de él.
+    @HostListener('document:click', ['$event'])
+    onDocumentClick(event: MouseEvent): void {
+
+        const target = event.target;
+
+        if (
+            target instanceof Element &&
+            !target.closest('.user-menu')
+        ) {
+
+            this.closeUserMenu();
+
+        }
+
+    }
+
+    // Permite cerrar los menús con la tecla Escape.
+    @HostListener('document:keydown.escape')
+    onEscape(): void {
+
+        this.closeMenu();
+
+    }
+
+
+    // ==========================================
+    // CIERRE DE SESIÓN
+    // ==========================================
+
+    logout(): void {
+
+        // Elimina la sesión mediante AuthService.
+        this.authService.logout();
+
+        // Cierra los menús.
+        this.closeMenu();
+
+        // Redirige hacia la página de inicio.
+        this.router.navigate(['/']);
+
     }
 
 }

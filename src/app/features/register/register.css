@@ -245,16 +245,6 @@
     transform: scale(0.98);
 }
 
-/* Mensaje de validación exitosa */
-.success-message {
-    color: #2eea8a;
-    font-size: 14px;
-    font-weight: 500;
-    text-align: center;
-    margin: 0;
-    text-shadow: 0 0 3px rgba(46, 234, 138, 0.25);
-}
-
 /* Enlace hacia Login */
 .login-link {
     margin-top: 30px;
@@ -318,4 +308,57 @@
         transform: none;
     }
 
+}
+
+/* Botón deshabilitado cuando el formulario es inválido */
+.btn-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Contenedor del resultado del registro */
+.feedback-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.feedback-message p {
+    margin: 0;
+}
+
+.feedback-message i {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+/* Registro exitoso */
+.feedback-success {
+    color: #2eea8a;
+    text-shadow: 0 0 3px rgba(46, 234, 138, 0.25);
+    background: rgba(76, 175, 80, 0.08);
+    border-color: rgba(76, 175, 80, 0.4);
+}
+
+
+/* Error durante el registro */
+.feedback-error {
+    color: #ff5252;
+    background: rgba(255, 82, 82, 0.08);
+    border-color: rgba(255, 82, 82, 0.4);
+}
+
+/* Mensaje de redirección automática */
+.redirect-message {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
 }

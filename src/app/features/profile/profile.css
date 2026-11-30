@@ -1,0 +1,263 @@
+/* ============================================
+   CONTENEDOR PRINCIPAL
+   ============================================ */
+
+.profile-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 80vh;
+    padding: 70px 20px;
+
+    box-sizing: border-box;
+}
+
+
+/* ============================================
+   ENCABEZADO
+   ============================================ */
+
+.profile-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.profile-heading h1 {
+    margin: 0 0 12px;
+
+    color: var(--text);
+    font-size: 36px;
+}
+
+.profile-heading h1 span {
+    color: var(--yellow);
+}
+
+.profile-heading p {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* ============================================
+   TARJETA DEL PERFIL
+   ============================================ */
+
+.profile-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 35px;
+
+    box-sizing: border-box;
+
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ============================================
+   INFORMACIÓN PRINCIPAL
+   ============================================ */
+
+.profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+
+    text-align: center;
+}
+
+/* Avatar circular */
+.profile-avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 90px;
+    height: 90px;
+
+    background-color: rgba(255, 215, 0, 0.1);
+    border: 2px solid var(--yellow);
+    border-radius: 50%;
+
+    color: var(--yellow);
+    font-size: 35px;
+
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.12);
+}
+
+/* Nombre del usuario */
+.profile-header h2 {
+    max-width: 100%;
+    margin: 0;
+
+    color: var(--text);
+    font-size: 24px;
+
+    overflow-wrap: anywhere;
+}
+
+/* Estado de la sesión */
+.session-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: #4caf50;
+    font-size: 13px;
+}
+
+
+/* ============================================
+   SEPARADORES
+   ============================================ */
+
+.profile-divider {
+    height: 1px;
+    margin: 25px 0;
+
+    background-color: var(--border);
+}
+
+
+/* ============================================
+   DATOS DEL USUARIO
+   ============================================ */
+
+.profile-information {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.info-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.info-label {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Contenedor de cada dato */
+.info-field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px;
+
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    color: var(--text);
+    font-size: 14px;
+}
+
+.info-field i {
+    color: var(--yellow);
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+.info-field span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================
+   BOTÓN CERRAR SESIÓN
+   ============================================ */
+
+.btn-logout {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 14px;
+
+    background-color: transparent;
+    border: 1px solid #ff5252;
+    border-radius: 10px;
+
+    color: #ff5252;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.btn-logout:hover {
+    background-color: #ff5252;
+    color: #121212;
+}
+
+.btn-logout:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 4px;
+}
+
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 480px) {
+
+    .profile-container {
+        padding: 50px 15px;
+    }
+
+    .profile-heading h1 {
+        font-size: 30px;
+    }
+
+    .profile-card {
+        padding: 25px;
+    }
+
+    .profile-avatar {
+        width: 75px;
+        height: 75px;
+        font-size: 28px;
+    }
+
+    .profile-header h2 {
+        font-size: 20px;
+    }
+
+}
+
+
+/* ============================================
+   ACCESIBILIDAD
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .btn-logout {
+        transition: none;
+    }
+
+}
