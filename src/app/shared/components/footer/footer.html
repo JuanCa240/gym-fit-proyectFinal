@@ -89,10 +89,33 @@
     <!-- Parte inferior del footer -->
     <div class="footer-bottom">
 
-      <p> © {{ currentYear }} TuGym. Todos los derechos reservados. </p>
+      <p>
+        © {{ currentYear }} TuGym. Todos los derechos reservados.
+      </p>
 
-      <a routerLink="/" fragment="terminos"> Términos y condiciones </a>
+      <!-- Enlaces y preferencias del usuario -->
+      <div class="footer-bottom-links">
 
+        <a routerLink="/" fragment="terminos">
+          Términos y condiciones
+        </a>
+
+        <!-- Restablecer las preferencias de cookies -->
+        <button
+          type="button"
+          class="cookie-settings"
+          (click)="configureCookies()"
+        >
+          <i
+            class="fa-solid fa-cookie-bite"
+            aria-hidden="true"
+          ></i>
+
+          <span>Configurar cookies</span>
+
+        </button>
+
+      </div>
     </div>
   </div>
 
