@@ -3,7 +3,9 @@
 .footer {
   background-color: var(--surface);
   border-top: 1px solid var(--border);
-  padding: 26px 40px 18px;
+
+  /* Reserva espacio para el botón flotante */
+  padding: 26px 40px 90px;
 }
 
 /* Limita el ancho del contenido */
@@ -161,12 +163,59 @@
   margin: 0;
 }
 
+/* Contenedor de enlaces y preferencias */
+.footer-bottom-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Botón de configuración de cookies */
+.cookie-settings {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  padding: 0;
+
+  background: transparent;
+  border: none;
+
+  color: var(--muted);
+  font: inherit;
+
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+/* Icono de cookies */
+.cookie-settings i {
+  color: var(--yellow);
+  font-size: 0.95rem;
+}
+
+/* Efecto al pasar el cursor */
+.cookie-settings:hover {
+  color: var(--yellow);
+}
+
+/* Accesibilidad mediante teclado */
+.cookie-settings:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
 
 /* Tablets */
 @media (max-width: 768px) {
 
   .footer {
-    padding: 28px 24px 18px;
+    padding: 28px 24px 90px;
   }
 
   .footer-content {
@@ -180,7 +229,7 @@
 @media (max-width: 600px) {
 
   .footer {
-    padding: 24px 20px 16px;
+    padding: 24px 20px 85px;
   }
 
   .footer-header {
@@ -200,6 +249,18 @@
     gap: 8px;
   }
 
+  /* Enlaces inferiores en dispositivos móviles */
+  /* Enlaces inferiores en dispositivos móviles */
+.footer-bottom-links {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+  .cookie-settings {
+    min-height: 44px;
+  }
 }
 
 

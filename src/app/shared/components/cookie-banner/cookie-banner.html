@@ -1,0 +1,68 @@
+<!-- Muestra el banner si todavía no existe consentimiento -->
+@if (showBanner()) {
+
+    <section
+        class="cookie-banner"
+        aria-labelledby="cookie-title"
+        aria-describedby="cookie-description"
+    >
+
+        <!-- Información sobre las cookies -->
+        <div class="cookie-content">
+
+            <!-- Icono -->
+            <div class="cookie-icon">
+
+                <i
+                    class="fa-solid fa-cookie-bite"
+                    aria-hidden="true"
+                ></i>
+
+            </div>
+
+            <!-- Información del consentimiento -->
+            <div class="cookie-information">
+
+                <h2 id="cookie-title"> Tu privacidad nos importa </h2>
+
+                <p id="cookie-description">
+
+                    Utilizamos cookies necesarias para recordar
+                    tu consentimiento y cookies opcionales para
+                    recordar el plan de membresía que selecciones.
+
+                    Tú decides cuáles permitir.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Acciones del usuario -->
+        <div class="cookie-actions">
+
+            <!-- Aceptar únicamente las necesarias -->
+            <button
+                class="btn-necessary"
+                type="button"
+                (click)="acceptNecessary()"
+            >
+                Solo necesarias
+            </button>
+
+            <!-- Aceptar todas las cookies -->
+            <button
+                class="btn-accept"
+                type="button"
+                (click)="acceptAll()"
+            >
+                Aceptar todas
+            </button>
+
+        </div>
+
+    </section>
+
+}

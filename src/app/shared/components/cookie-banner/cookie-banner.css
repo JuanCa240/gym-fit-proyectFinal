@@ -1,0 +1,240 @@
+/* ============================================
+   CONTENEDOR PRINCIPAL
+   ============================================ */
+
+.cookie-banner {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    width: calc(100% - 40px);
+    max-width: 850px;
+    padding: 25px;
+
+    box-sizing: border-box;
+
+    background-color: var(--surface);
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 16px;
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.55),
+        0 0 20px rgba(255, 215, 0, 0.08);
+
+    z-index: 1000;
+
+    animation: cookieAppear 0.35s ease;
+}
+
+
+/* ============================================
+   CONTENIDO DEL BANNER
+   ============================================ */
+
+.cookie-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+/* Icono de cookies */
+.cookie-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 65px;
+    height: 65px;
+
+    flex-shrink: 0;
+
+    background-color: rgba(255, 215, 0, 0.1);
+    border-radius: 50%;
+
+    color: var(--yellow);
+    font-size: 30px;
+}
+
+
+/* ============================================
+   INFORMACIÓN
+   ============================================ */
+
+.cookie-information {
+    min-width: 0;
+}
+
+.cookie-information h2 {
+    margin: 0 0 10px;
+
+    color: var(--text);
+    font-size: 20px;
+}
+
+.cookie-information p {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* ============================================
+   BOTONES
+   ============================================ */
+
+.cookie-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* Estilos compartidos */
+.cookie-actions button {
+    min-height: 44px;
+    padding: 12px 22px;
+
+    box-sizing: border-box;
+
+    border: 1px solid var(--yellow);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* Botón: Solo necesarias */
+.btn-necessary {
+    background-color: transparent;
+    color: var(--yellow);
+}
+
+.btn-necessary:hover {
+    background-color: rgba(255, 215, 0, 0.08);
+}
+
+
+/* Botón: Aceptar todas */
+.btn-accept {
+    background-color: var(--yellow);
+    color: var(--bg);
+}
+
+.btn-accept:hover {
+    background-color: var(--yellow-hover);
+
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.25);
+}
+
+
+/* ============================================
+   ANIMACIÓN DE APARICIÓN
+   ============================================ */
+
+@keyframes cookieAppear {
+
+    from {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+}
+
+
+/* ============================================
+   ACCESIBILIDAD
+   ============================================ */
+
+.cookie-actions button:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 4px;
+}
+
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 600px) {
+
+    .cookie-banner {
+        bottom: 15px;
+
+        width: calc(100% - 30px);
+        max-height: calc(100dvh - 30px);
+        padding: 20px;
+
+        overflow-y: auto;
+        gap: 18px;
+    }
+
+    .cookie-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .cookie-icon {
+        width: 50px;
+        height: 50px;
+
+        font-size: 24px;
+    }
+
+    .cookie-information h2 {
+        font-size: 18px;
+    }
+
+    .cookie-information p {
+        font-size: 13px;
+    }
+
+    .cookie-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .cookie-actions button {
+        width: 100%;
+    }
+
+}
+
+
+/* ============================================
+   REDUCCIÓN DE MOVIMIENTO
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cookie-banner {
+        animation: none;
+    }
+
+    .cookie-actions button {
+        transition: none;
+    }
+
+}
