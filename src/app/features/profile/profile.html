@@ -1,0 +1,124 @@
+<main class="profile-container">
+
+    <!-- Encabezado de la página -->
+    <div class="profile-heading">
+
+        <h1>Mi <span>perfil</span></h1>
+
+        <p>Consulta la información de tu cuenta en TuGym.</p>
+
+    </div>
+
+
+    <!-- Comprueba que exista un usuario autenticado -->
+    @if (user(); as currentUser) {
+
+        <section class="profile-card">
+
+            <!-- Información principal -->
+            <div class="profile-header">
+
+                <!-- Avatar del usuario -->
+                <div class="profile-avatar">
+
+                    <i
+                        class="fa-solid fa-user"
+                        aria-hidden="true"
+                    ></i>
+
+                </div>
+
+                <!-- Nombre del usuario -->
+                <h2>{{ currentUser.fullName }}</h2>
+
+                <!-- Estado de la sesión -->
+                <div class="session-status">
+
+                    <i
+                        class="fa-solid fa-circle-check"
+                        aria-hidden="true"
+                    ></i>
+
+                    <span>Sesión activa</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Separador -->
+            <div class="profile-divider"></div>
+
+
+            <!-- Datos personales -->
+            <div class="profile-information">
+
+                <!-- Nombre completo -->
+                <div class="info-group">
+
+                    <span class="info-label">
+                        Nombre completo
+                    </span>
+
+                    <div class="info-field">
+
+                        <i
+                            class="fa-solid fa-user"
+                            aria-hidden="true"
+                        ></i>
+
+                        <span>{{ currentUser.fullName }}</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Correo electrónico -->
+                <div class="info-group">
+
+                    <span class="info-label">
+                        Correo electrónico
+                    </span>
+
+                    <div class="info-field">
+
+                        <i
+                            class="fa-solid fa-envelope"
+                            aria-hidden="true"
+                        ></i>
+
+                        <span>{{ currentUser.email }}</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Separador -->
+            <div class="profile-divider"></div>
+
+
+            <!-- Cerrar sesión -->
+            <button
+                class="btn-logout"
+                type="button"
+                (click)="logout()"
+            >
+
+                <i
+                    class="fa-solid fa-right-from-bracket"
+                    aria-hidden="true"
+                ></i>
+
+                Cerrar sesión
+
+            </button>
+
+        </section>
+
+    }
+
+</main>

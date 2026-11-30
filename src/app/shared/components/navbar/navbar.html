@@ -1,16 +1,26 @@
 <header class="header">
 
     <!-- Logo de TuGym -->
-    <a class="logo" routerLink="/" (click)="closeMenu()">
-        <img src="images/TuGym_logo_circle.png" alt="Logo de TuGym">
+    <a
+        class="logo"
+        routerLink="/"
+        (click)="closeMenu()"
+    >
+        <img
+            src="images/TuGym_logo_circle.png"
+            alt="Logo de TuGym"
+        >
     </a>
+
 
     <!-- Botón del menú para dispositivos móviles -->
     <button
         class="menu-toggle"
         type="button"
         (click)="toggleMenu()"
-        [attr.aria-label]="menuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'"
+        [attr.aria-label]="menuOpen
+            ? 'Cerrar menú de navegación'
+            : 'Abrir menú de navegación'"
         [attr.aria-expanded]="menuOpen"
         aria-controls="main-navigation"
     >
@@ -19,6 +29,7 @@
         <span></span>
     </button>
 
+
     <!-- Menú de navegación -->
     <nav
         id="main-navigation"
@@ -26,19 +37,135 @@
         [class.active]="menuOpen"
         aria-label="Navegación principal"
     >
-        <a routerLink="/" fragment="planes" (click)="closeMenu()">Planes</a>
-        <a href="#terminos" (click)="closeMenu()">Términos</a>
-        <a href="#contacto" (click)="closeMenu()">Contacto</a>
+
+        <a
+            routerLink="/"
+            fragment="planes"
+            (click)="closeMenu()"
+        >
+            Planes
+        </a>
+
+        <a href="#terminos" (click)="closeMenu()">
+            Términos
+        </a>
+
+        <a href="#contacto" (click)="closeMenu()">
+            Contacto
+        </a>
+
     </nav>
 
-    <!-- Acceso al login -->
-    <a
-        class="btn-login"
-        [class.active]="menuOpen"
-        routerLink="/login"
-        (click)="closeMenu()"
-    >
-        Iniciar sesión
-    </a>
+    <!-- Verifica si existe una sesión activa -->
+    @if (user(); as currentUser) {
+
+        <!-- Menú del usuario autenticado -->
+        <div
+            class="user-menu"
+            [class.active]="menuOpen"
+        >
+
+            <!-- Botón del usuario -->
+            <button
+                class="btn-user"
+                type="button"
+                (click)="toggleUserMenu()"
+                [attr.aria-expanded]="userMenuOpen"
+                aria-controls="user-dropdown"
+            >
+
+                <i
+                    class="fa-solid fa-circle-user user-icon"
+                    aria-hidden="true"
+                ></i>
+
+                <span class="user-name"> {{ currentUser.fullName }} </span>
+
+                <i
+                    class="fa-solid fa-chevron-down dropdown-arrow"
+                    [class.rotated]="userMenuOpen"
+                    aria-hidden="true"
+                ></i>
+
+            </button>
+
+
+            <!-- Menú desplegable -->
+            @if (userMenuOpen) {
+
+                <div  id="user-dropdown" class="user-dropdown" >
+
+                    <!-- Información del usuario -->
+                    <div class="user-info">
+
+                        <div class="user-avatar">
+
+                            <i
+                                class="fa-solid fa-user"
+                                aria-hidden="true"
+                            ></i>
+
+                        </div>
+
+                        <div class="user-details">
+
+                            <strong> {{ currentUser.fullName }} </strong>
+
+                            <small> {{ currentUser.email }} </small>
+
+                        </div>
+                    </div>
+
+                    <!-- Separador -->
+                    <div class="dropdown-divider"></div>
+
+                    <!-- Acceso al perfil del usuario -->
+                    <a
+                        class="profile-link"
+                        routerLink="/profile"
+                        (click)="closeMenu()"
+                    >
+
+                        <i
+                            class="fa-solid fa-user"
+                            aria-hidden="true"
+                        ></i>
+
+                        Mi perfil
+
+                    </a>
+
+
+                    <!-- Cerrar sesión -->
+                    <button
+                        class="logout-btn"
+                        type="button"
+                        (click)="logout()"
+                    >
+
+                        <i
+                            class="fa-solid fa-right-from-bracket"
+                            aria-hidden="true"
+                        ></i>
+
+                        Cerrar sesión
+
+                    </button>
+                </div>
+            }
+        </div>
+
+    } @else {
+
+        <!-- Acceso al Login cuando no existe sesión -->
+        <a
+            class="btn-login"
+            [class.active]="menuOpen"
+            routerLink="/login"
+            (click)="closeMenu()"
+        >
+            Iniciar sesión
+        </a>
+    }
 
 </header>

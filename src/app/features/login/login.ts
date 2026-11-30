@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, DestroyRef, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators} from '@angular/forms';
-import {EMAIL_PATTERN, getPasswordRequirements,passwordValidator} from '../../core/validators/auth.validators';
+import {EMAIL_PATTERN} from '../../core/validators/auth.validators';
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
     selector: 'app-login',
@@ -12,11 +13,37 @@ import {EMAIL_PATTERN, getPasswordRequirements,passwordValidator} from '../../co
 })
 export class Login {
 
-    // Control de visibilidad de la contraseña.
+    // ==========================================
+    // INYECCIÓN DE DEPENDENCIAS
+    // ==========================================
+
+    private readonly authService = inject(AuthService);
+    private readonly router = inject(Router);
+    private readonly destroyRef = inject(DestroyRef);
+
+    // Indica si el componente ha sido destruido.
+    private isDestroyed: boolean = false;
+
+    constructor() {
+
+        // Detecta cuando el usuario abandona el componente.
+        this.destroyRef.onDestroy(() => {
+
+            this.isDestroyed = true;
+
+        });
+
+    }
+
+    // ==========================================
+    // ESTADO DEL FORMULARIO
+    // ==========================================
+
     showPassword: boolean = false;
 
-    // Mensaje temporal de validación.
     message: string = '';
+    isSuccess: boolean = false;
+    isLoading: boolean = false;
 
     // Formulario reactivo de inicio de sesión.
     loginForm = new FormGroup({
@@ -27,37 +54,102 @@ export class Login {
             Validators.pattern(EMAIL_PATTERN)
         ]),
 
-        password: new FormControl('', [
-            Validators.required,
-            passwordValidator
-        ])
+        password: new FormControl('', [Validators.required])
 
     });
 
-    // Obtiene los requisitos de la contraseña.
-    get passwordRequirements() {
-
-        const password = this.loginForm.controls.password.value || '';
-
-        return getPasswordRequirements(password);
-    }
-
-    // Alterna la visibilidad de la contraseña.
+    // Mostrar u ocultar la contraseña.
     togglePassword(): void {
         this.showPassword = !this.showPassword;
     }
 
-    // Maneja el envío del formulario.
-    onSubmit(): void {
+    // ==========================================
+    // EL LOGIN 
+    // ==========================================
+    async onSubmit(): Promise<void> {
 
+        // Evita múltiples envíos simultáneos.
+        if (this.isLoading || this.isSuccess) {
+            return;
+        }
+
+        // Reinicia los mensajes.
         this.message = '';
+        this.isSuccess = false;
 
+        // Verifica que el formulario sea válido.
         if (this.loginForm.invalid) {
             this.loginForm.markAllAsTouched();
             return;
         }
 
-        this.message = 'Formulario validado correctamente.';
-    }
+        this.isLoading = true;
 
+
+        try {
+
+            // Obtiene los datos del formulario.
+            const { email, password } =
+                this.loginForm.getRawValue();
+
+            // Verifica las credenciales mediante AuthService.
+            const result = await this.authService.login({
+
+                email: email || '',
+                password: password || ''
+
+            });
+
+            // Evita actualizar un componente destruido.
+            if (this.isDestroyed) {
+                return;
+            }
+
+            // Actualiza el resultado de la operación.
+            this.message = result.message;
+            this.isSuccess = result.success;
+
+            // Inicio de sesión exitoso.
+            if (result.success) {
+
+                // Limpia el formulario.
+                this.loginForm.reset();
+
+                // Oculta nuevamente la contraseña.
+                this.showPassword = false;
+
+                // Redirige hacia Inicio después de 2 segundos.
+                const redirectTimer = setTimeout(() => {
+
+                    this.router.navigate(['/']);
+
+                }, 2000);
+
+                // Cancela el temporizador si el usuario
+                // abandona el componente antes de tiempo.
+                this.destroyRef.onDestroy(() => {
+
+                    clearTimeout(redirectTimer);
+
+                });
+
+            }
+
+        } catch {
+
+             if (!this.isDestroyed) {
+                this.message = 'No fue posible iniciar sesión.';
+                this.isSuccess = false;
+
+            }
+
+        } finally {
+
+            if (!this.isDestroyed) {
+
+                this.isLoading = false; // Finaliza el estado de carga
+
+            }
+        }
+    }
 }

@@ -209,50 +209,6 @@
     margin-top: 2px;
 }
 
-/* Mensaje de validación exitosa */
-.success-message {
-    color: #2eea8a;
-    font-size: 14px;
-    font-weight: 500;
-    text-align: center;
-    margin: 0;
-    text-shadow: 0 0 3px rgba(46, 234, 138, 0.25);
-}
-/* Requisitos de la contraseña */
-.password-requirements {
-    font-size: 12px;
-    margin-top: 5px;
-}
-
-.password-requirements p {
-    color: var(--muted);
-    margin: 0 0 10px;
-}
-
-/* Lista de requisitos */
-.password-requirements ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-/* Requisito incumplido */
-.password-requirements li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--muted);
-    transition: color 0.2s;
-}
-
-.password-requirements li i {
-    width: 14px;
-    text-align: center;
-}
-
 /* Requisito cumplido */
 .password-requirements li.valid {
     color: var(--yellow)
@@ -272,4 +228,62 @@
         transform: none;
     }
 
+}
+
+/* ==========================================
+   ESTADOS DEL FORMULARIO
+   ========================================== */
+
+/* Botón deshabilitado */
+.btn-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Contenedor del mensaje */
+.feedback-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Texto del mensaje */
+.feedback-message p {
+    margin: 0;
+}
+
+/* Icono del mensaje */
+.feedback-message i {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+/* Inicio de sesión exitoso */
+.feedback-success {
+    color: #2eea8a;
+    background: rgba(76, 175, 80, 0.08);
+    border-color: rgba(76, 175, 80, 0.4);
+    text-shadow: 0 0 3px rgba(46, 234, 138, 0.25);
+}
+
+/* Credenciales incorrectas */
+.feedback-error {
+    color: #ff5252;
+    background: rgba(255, 82, 82, 0.08);
+    border-color: rgba(255, 82, 82, 0.4);
+}
+
+/* Mensaje de redirección */
+.redirect-message {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
 }

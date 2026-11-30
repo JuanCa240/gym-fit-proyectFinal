@@ -1,5 +1,11 @@
 import { AbstractControl, ValidationErrors } from '@angular/forms';
 
+// Longitud mínima del nombre completo.
+export const FULL_NAME_MIN_LENGTH = 3;
+
+// Permite letras, números y caracteres especiales, pero exige al menos una letra.
+export const FULL_NAME_PATTERN = /^(?=.*\p{L}).+$/u;
+
 // Longitud mínima de la contraseña.
 export const PASSWORD_MIN_LENGTH = 8;
 

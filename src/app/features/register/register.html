@@ -19,7 +19,7 @@
             class="register-form"
             [formGroup]="registerForm"
             (ngSubmit)="onSubmit()"
-            (input)="message = ''"
+            (input)="!isSuccess && (message = '')"
         >
             <!-- Nombre completo -->
             <div class="form-group">
@@ -297,17 +297,48 @@
             </div>
 
             <!-- Botón de registro -->
-            <button class="btn-submit" type="submit">
+            <button 
+                class="btn-submit"
+                type="submit"
+                [disabled]="registerForm.invalid || isLoading || isSuccess"
+            >
 
-                Crear cuenta
-                <i aria-hidden="true"></i>
+            @if (isLoading) {
 
+                <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
+                Creando cuenta...
+
+            } @else {
+                    Crear cuenta
+                    <i aria-hidden="true"></i>
+            }
             </button>
 
-            <!-- Mensaje temporal de confirmación -->
+
+            <!-- Resultado del registro -->
             @if (message) {
 
-                <p class="success-message" role="status"> {{ message }} </p>
+                <div
+                    class="feedback-message"
+                    [class.feedback-success]="isSuccess"
+                    [class.feedback-error]="!isSuccess"
+                    role="status"
+                >
+
+                    <i
+                        class="fa-solid"
+                        [class.fa-circle-check]="isSuccess"
+                        [class.fa-circle-exclamation]="!isSuccess"
+                        aria-hidden="true"
+                    ></i>
+
+                    <p>{{ message }}</p>
+
+                       @if (isSuccess) {
+                        <small class="redirect-message"> Redirigiendo al inicio de sesión... </small>
+                    }
+
+                </div>
             }
 
         </form>
