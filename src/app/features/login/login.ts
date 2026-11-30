@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
+import { ReactiveFormsModule, FormGroup, FormControl, Validators} from '@angular/forms';
+import {EMAIL_PATTERN, getPasswordRequirements,passwordValidator} from '../../core/validators/auth.validators';
 
 @Component({
     selector: 'app-login',
@@ -11,73 +12,40 @@ import {ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular
 })
 export class Login {
 
+    // Control de visibilidad de la contraseña.
     showPassword: boolean = false;
 
+    // Mensaje temporal de validación.
     message: string = '';
 
     // Formulario reactivo de inicio de sesión.
     loginForm = new FormGroup({
 
-        // Validaciones del correo electrónico.
         email: new FormControl('', [
             Validators.required,
             Validators.email,
-            Validators.pattern(/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)*\.[a-zA-Z]{2,}$/)
+            Validators.pattern(EMAIL_PATTERN)
         ]),
 
-        // Validaciones de la contraseña.
-        password: new FormControl('', {
-            nonNullable: true,
-            validators: [
-                Validators.required,
-                Validators.minLength(8),
-                Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])\S+$/)
-            ]
-        })
+        password: new FormControl('', [
+            Validators.required,
+            passwordValidator
+        ])
 
     });
+
+    // Obtiene los requisitos de la contraseña.
+    get passwordRequirements() {
+
+        const password = this.loginForm.controls.password.value || '';
+
+        return getPasswordRequirements(password);
+    }
 
     // Alterna la visibilidad de la contraseña.
     togglePassword(): void {
         this.showPassword = !this.showPassword;
     }
-
-    // Obtiene el valor actual de la contraseña.
-    get passwordValue(): string {
-        return this.loginForm.controls.password.value;
-    }
-
-    // Comprueba la longitud mínima.
-    hasMinLength(): boolean {
-        return this.passwordValue.length >= 8;
-    }
-
-    // Comprueba si contiene una mayúscula.
-    hasUppercase(): boolean {
-        return /[A-Z]/.test(this.passwordValue);
-    }
-
-    // Comprueba si contiene una minúscula.
-    hasLowercase(): boolean {
-        return /[a-z]/.test(this.passwordValue);
-    }
-
-    // Comprueba si contiene un número.
-    hasNumber(): boolean {
-        return /\d/.test(this.passwordValue);
-    }
-
-    // Comprueba si contiene un carácter especial.
-    hasSpecialCharacter(): boolean {
-        return /[^A-Za-z0-9\s]/.test(this.passwordValue);
-    }
-
-    // Comprueba que no contiene espacios.
-    hasNoSpaces(): boolean {
-        return this.passwordValue.length > 0 &&
-            !/\s/.test(this.passwordValue);
-    }
-
 
     // Maneja el envío del formulario.
     onSubmit(): void {
