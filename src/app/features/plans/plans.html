@@ -8,6 +8,18 @@
     Elige la membresía que mejor se adapte a tus objetivos.
   </p>
 
+    @if (membershipMessage) {
+
+    <div class="membership-success" role="status">
+
+      <i class="fa-solid fa-circle-check"></i>
+
+      {{ membershipMessage }}
+
+    </div>
+
+  }
+
   <div class="plans-container">
 
     <!-- recorre nuestro arreglo plans y genera un elemento por cada objeto -->
@@ -42,7 +54,11 @@
           (click)="selectPlan(plan.id)"
           [attr.aria-pressed]="selectedPlanId === plan.id"
         >
-          {{ selectedPlanId === plan.id ? 'Seleccionado' : 'Seleccionar' }}
+          {{ activeMembership?.planId === plan.id
+          ? 'Membresía activa'
+          : selectedPlanId === plan.id
+            ? 'Seleccionado'
+            : 'Seleccionar' }}
 
         </button>
 
@@ -52,3 +68,177 @@
   </div>
 
 </section>
+
+<!-- Modal de inicio de sesión -->
+@if (showLoginModal) {
+
+  <div
+    class="membership-overlay"
+    (click)="closeLoginModal()"
+    (keydown.escape)="closeLoginModal()"
+  >
+
+    <section
+      class="membership-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="membership-modal-title"
+      (click)="$event.stopPropagation()"
+    >
+
+      <!-- Botón cerrar -->
+      <button
+        type="button"
+        class="modal-close"
+        aria-label="Cerrar ventana"
+        (click)="closeLoginModal()"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Icono -->
+      <div class="modal-icon">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+
+      <h2 id="membership-modal-title">
+        ¡Estás a un paso!
+      </h2>
+
+      <p>
+        Debes iniciar sesión para continuar con la
+        membresía <strong>{{ selectedPlanName }}</strong>
+        y disfrutar de sus beneficios.
+      </p>
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          class="modal-login"
+          (click)="goToLogin()"
+        >
+          Iniciar sesión
+        </button>
+
+        <button
+          type="button"
+          class="modal-cancel"
+          (click)="closeLoginModal()"
+        >
+          Seguir explorando
+        </button>
+
+      </div>
+
+      <p class="modal-register">
+        ¿No tienes una cuenta?
+
+        <a
+          routerLink="/register"
+          (click)="closeLoginModal()"
+        >
+          Regístrate
+        </a>
+
+      </p>
+
+    </section>
+
+  </div>
+
+}
+
+<!-- Modal de confirmación de membresía -->
+@if (showMembershipModal) {
+
+  @if (selectedPlan; as plan) {
+
+    <div
+      class="membership-overlay"
+      (click)="closeMembershipModal()"
+      (keydown.escape)="closeMembershipModal()"
+    >
+
+      <section
+        class="membership-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="activation-modal-title"
+        (click)="$event.stopPropagation()"
+      >
+
+        <button
+          type="button"
+          class="modal-close"
+          aria-label="Cerrar ventana"
+          (click)="closeMembershipModal()"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="modal-icon">
+          <i class="fa-solid fa-dumbbell"></i>
+        </div>
+
+        <h2 id="activation-modal-title">
+          ¡Comienza tu experiencia!
+        </h2>
+
+        <p>
+          Estás a punto de activar la membresía
+          <strong>{{ plan.name }}</strong>.
+        </p>
+
+        <div class="membership-price">
+          {{ plan.price.toLocaleString('es-CO') }}
+          <span>COP / mes</span>
+        </div>
+
+        <ul class="membership-benefits">
+
+          @for (benefit of plan.benefits; track benefit) {
+
+            <li>
+              <i class="fa-solid fa-check"></i>
+              {{ benefit }}
+            </li>
+
+          }
+
+        </ul>
+
+        <div class="modal-actions">
+
+          <button
+            type="button"
+            class="modal-login"
+            [disabled]="plan.id !== 'basico'"
+            (click)="confirmMembership()"
+          >
+            {{ plan.id === 'basico'
+              ? 'Activar membresía'
+              : 'Próximamente' }}
+          </button>
+
+          <button
+            type="button"
+            class="modal-cancel"
+            (click)="closeMembershipModal()"
+          >
+            Cancelar
+          </button>
+
+        </div>
+
+        <p class="modal-register">
+          Activación simulada. No se realizará ningún cobro.
+        </p>
+
+      </section>
+
+    </div>
+
+  }
+
+}

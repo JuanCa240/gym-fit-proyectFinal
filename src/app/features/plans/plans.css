@@ -211,3 +211,281 @@
     padding: 32px 24px;
   }
 }
+
+/* ==========================================
+   MODAL DE MEMBRESÍAS
+   ========================================== */
+
+.membership-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(5px);
+}
+
+.membership-modal {
+  position: relative;
+
+  width: 100%;
+  max-width: 400px;
+  max-height: calc(100dvh - 40px);
+
+  overflow-y: auto;
+  box-sizing: border-box;
+
+  padding: 36px 28px;
+
+  background-color: var(--surface);
+  border: 1px solid var(--yellow);
+  border-radius: 16px;
+
+  text-align: center;
+
+  box-shadow: 0 0 35px rgba(255, 215, 0, 0.12);
+
+  animation: membership-appear 0.25s ease;
+}
+
+/* Botón de cierre */
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+
+  width: 36px;
+  height: 36px;
+
+  background: transparent;
+  border: none;
+
+  color: var(--muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: var(--yellow);
+}
+
+/* Icono principal */
+.modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 70px;
+  height: 70px;
+
+  margin: 0 auto 24px;
+
+  background-color: rgba(255, 215, 0, 0.10);
+  border-radius: 50%;
+
+  color: var(--yellow);
+  font-size: 1.8rem;
+}
+
+/* Textos */
+.membership-modal h2 {
+  margin: 0 0 16px;
+  font-size: 1.6rem;
+  color: var(--text);
+}
+
+.membership-modal p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.membership-modal strong {
+  color: var(--yellow);
+}
+
+/* Contenedor de botones */
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  margin: 28px 0 20px;
+}
+
+.modal-login,
+.modal-cancel {
+  width: 100%;
+  min-height: 46px;
+
+  padding: 12px 16px;
+  border-radius: 6px;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* Botón principal */
+.modal-login {
+  background-color: var(--yellow);
+  border: 1px solid var(--yellow);
+  color: var(--bg);
+}
+
+.modal-login:hover {
+  background-color: var(--yellow-hover);
+}
+
+/* Botón secundario */
+.modal-cancel {
+  background-color: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.modal-cancel:hover {
+  background-color: var(--surface-2);
+}
+
+/* Enlace de registro */
+.modal-register {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.modal-register a {
+  color: var(--yellow);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.modal-register a:hover {
+  text-decoration: underline;
+}
+
+/* Accesibilidad */
+.membership-modal button:focus-visible,
+.membership-modal a:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 4px;
+}
+
+/* Animación de aparición */
+@keyframes membership-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Diseño responsive */
+@media (max-width: 600px) {
+
+  .membership-modal {
+    padding: 32px 22px;
+  }
+
+  .membership-modal h2 {
+    font-size: 1.4rem;
+  }
+
+}
+
+/* Preferencias de movimiento */
+@media (prefers-reduced-motion: reduce) {
+
+  .membership-modal {
+    animation: none;
+  }
+
+  .modal-login,
+  .modal-cancel {
+    transition: none;
+  }
+
+}
+
+/* ==========================================
+   CONFIRMACIÓN DE MEMBRESÍAS
+   ========================================== */
+
+/* Precio de la membresía */
+.membership-price {
+  margin: 20px 0;
+
+  color: var(--yellow);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.membership-price span {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+/* Beneficios de la membresía */
+.membership-benefits {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+
+  text-align: left;
+}
+
+.membership-benefits li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 12px 0;
+
+  color: var(--muted);
+  font-size: 0.95rem;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.membership-benefits i {
+  color: var(--yellow);
+}
+
+/* Membresías pendientes de implementación */
+.modal-login:disabled {
+  background-color: #333333;
+  border-color: var(--border);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* Mensaje de activación exitosa */
+.membership-success {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  max-width: 600px;
+  margin: 0 auto 32px;
+  padding: 16px;
+
+  background-color: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  border-radius: 8px;
+
+  color: #4ade80;
+  font-size: 0.95rem;
+}
