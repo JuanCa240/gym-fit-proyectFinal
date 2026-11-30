@@ -106,66 +106,39 @@
                     </button>
                 </div>
 
-                <!-- Validaciones dinámicas de la contraseña -->
+            <!-- Validaciones dinámicas de la contraseña -->
             @if (loginForm.controls.password.touched ||
                 loginForm.controls.password.dirty) {
 
                 @if (loginForm.controls.password.hasError('required')) {
 
-                    <small class="error-message"> La contraseña es obligatoria. </small>
+                    <small class="error-message">
+                        La contraseña es obligatoria.
+                    </small>
 
                 } @else if (loginForm.controls.password.invalid) {
+
                     <div class="password-requirements">
+
                         <p>La contraseña debe contener:</p>
 
                         <ul>
-                            <li [class.valid]="hasMinLength()">
-                                <i class="fa-solid"
-                                    [class.fa-check]="hasMinLength()"
-                                    [class.fa-xmark]="!hasMinLength()">
-                                </i>
-                                Mínimo 8 caracteres.
-                            </li>
+                            @for (requirement of passwordRequirements;
+                                track requirement.label) {
 
-                            <li [class.valid]="hasUppercase()">
-                                <i class="fa-solid"
-                                    [class.fa-check]="hasUppercase()"
-                                    [class.fa-xmark]="!hasUppercase()">
-                                </i>
-                                Una letra mayúscula.
-                            </li>
+                                <li [class.valid]="requirement.valid">
 
-                            <li [class.valid]="hasLowercase()">
-                                <i class="fa-solid"
-                                    [class.fa-check]="hasLowercase()"
-                                    [class.fa-xmark]="!hasLowercase()">
-                                </i>
-                                Una letra minúscula.
-                            </li>
+                                    <i
+                                        class="fa-solid"
+                                        [class.fa-check]="requirement.valid"
+                                        [class.fa-xmark]="!requirement.valid"
+                                        aria-hidden="true"
+                                    ></i>
 
-                            <li [class.valid]="hasNumber()">
-                                <i class="fa-solid"
-                                    [class.fa-check]="hasNumber()"
-                                    [class.fa-xmark]="!hasNumber()">
-                                </i>
-                                Un número.
-                            </li>
+                                    {{ requirement.label }}
 
-                            <li [class.valid]="hasSpecialCharacter()">
-                                <i class="fa-solid"
-                                    [class.fa-check]="hasSpecialCharacter()"
-                                    [class.fa-xmark]="!hasSpecialCharacter()">
-                                </i>
-                                Un carácter especial.
-                            </li>
-
-                            <li [class.valid]="hasNoSpaces()">
-                                <i class="fa-solid"
-                                    [class.fa-check]="hasNoSpaces()"
-                                    [class.fa-xmark]="!hasNoSpaces()">
-                                </i>
-                                No contener espacios.
-                            </li>
+                                </li>
+                            }
                         </ul>
                     </div>
                 }
