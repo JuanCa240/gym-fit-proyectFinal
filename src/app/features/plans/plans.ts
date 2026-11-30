@@ -2,11 +2,15 @@ import { Component, inject, effect } from '@angular/core';
 import { CookieService } from '../../core/services/cookie.service';
 import { CookieConsentService } from '../../core/services/cookie-consent.service';
 import {COOKIE_KEYS, COOKIE_DURATION} from '../../core/models/cookie-consent.model';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../core/services/auth.service';
+import { MembershipService } from '../../core/services/membership.service';
+import { MembershipPlan } from '../../core/models/membership.model';
 
 @Component({
   selector: 'app-plans',
   standalone: true,
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './plans.html',
   styleUrl: './plans.css'
 })
@@ -17,9 +21,10 @@ export class Plans {
   // ==========================================
 
   private readonly cookieService = inject(CookieService);
-
-  private readonly cookieConsentService =
-    inject(CookieConsentService);
+  private readonly cookieConsentService =inject(CookieConsentService);
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
+  private readonly membershipService = inject(MembershipService);
 
 
   // ==========================================
@@ -33,9 +38,9 @@ export class Plans {
       name: 'Básico',
       price: 80000,
       benefits: [
-        'Acceso a máquinas',
-        'Zona de cardio',
-        'Lockers'
+        'Rutinas personalizadas',
+        'Bibliotecas de ejercicios',
+        'Guardar rutinas'
       ],
       featured: false
     },
@@ -45,8 +50,8 @@ export class Plans {
       price: 120000,
       benefits: [
         'Todo lo del plan Básico',
-        'Entrenador personalizado',
-        'Asesoría nutricional'
+        'Calendario de entrenamiento',
+        'Historial de entrenamiento'
       ],
       featured: true
     },
@@ -56,8 +61,8 @@ export class Plans {
       price: 180000,
       benefits: [
         'Todo lo del plan Pro',
-        'Acceso 24/7',
-        'Invitado mensual'
+        'Mapa de nuestras sedes',
+        'Guia de alimentación y nutrición'
       ],
       featured: false
     }
@@ -142,6 +147,39 @@ export class Plans {
 
   }
 
+  // Controla la visibilidad del modal.
+  showLoginModal = false;
+
+  // Controla la visibilidad del modal de confirmación.
+  showMembershipModal = false;
+
+  // Mensaje de confirmación de la activación.
+  membershipMessage = '';
+
+  // Recupera el objeto completo del plan seleccionado.
+  get selectedPlan() {
+
+    return this.plans.find(
+      plan => plan.id === this.selectedPlanId
+    );
+
+  }
+
+// Consulta la membresía activa del usuario.
+get activeMembership() {
+
+  return this.membershipService.getMembership();
+
+}
+
+  // Obtiene el nombre de la membresía seleccionada.
+  get selectedPlanName(): string {
+
+    return this.plans.find(
+      plan => plan.id === this.selectedPlanId
+    )?.name ?? '';
+
+  }
 
   // ==========================================
   // SELECCIONAR UNA MEMBRESÍA
@@ -149,29 +187,115 @@ export class Plans {
 
   selectPlan(planId: string): void {
 
-    // Comprueba que el identificador corresponda
-    // a una membresía disponible.
+    // Comprueba que la membresía exista.
     const isValidPlan = this.plans.some(
       plan => plan.id === planId
     );
 
     if (!isValidPlan) {
-
       return;
-
     }
 
-    // Actualiza la membresía seleccionada.
+    // Limpia los mensajes anteriores.
+    this.membershipMessage = '';
+
+    // Actualiza visualmente la selección.
     this.selectedPlanId = planId;
 
-    // Guarda la selección únicamente si el usuario
-    // permite las cookies opcionales.
+    // Guarda la preferencia si existe consentimiento.
     if (this.cookieConsentService.optionalCookiesAllowed()) {
 
       this.saveSelectedPlan(planId);
 
     }
 
+    // Comprueba si existe una sesión activa.
+    if (!this.authService.isAuthenticated()) {
+
+      this.showLoginModal = true;
+
+      return;
+
+    }
+
+    // Abre el modal de confirmación.
+    this.showMembershipModal = true;
+
   }
 
+  // ==========================================
+  // MODAL DE INICIO DE SESIÓN
+  // ==========================================
+
+  closeLoginModal(): void {
+
+    this.showLoginModal = false;
+
+  }
+
+  goToLogin(): void {
+
+    this.closeLoginModal();
+
+    this.router.navigate(['/login']);
+
+  }
+
+  // ==========================================
+// CONFIRMACIÓN DE MEMBRESÍA
+// ==========================================
+
+// Cierra el modal de confirmación.
+closeMembershipModal(): void {
+
+  this.showMembershipModal = false;
+
 }
+
+// Confirma la activación de la membresía.
+confirmMembership(): void {
+
+  const planId = this.selectedPlanId;
+
+  // Valida el identificador de la membresía.
+  if (
+    planId !== 'basico' &&
+    planId !== 'pro' &&
+    planId !== 'vip'
+  ) {
+
+    return;
+
+  }
+
+  // Por ahora solo habilitamos el plan Básico.
+  if (planId !== 'basico') {
+
+    return;
+
+  }
+
+    // Activa la membresía mediante el servicio.
+    const activated = this.membershipService.activateMembership(
+      planId
+    );
+
+    if (!activated) {
+
+      this.closeMembershipModal();
+      this.showLoginModal = true;
+
+      return;
+
+    }
+
+    // Muestra el mensaje de confirmación.
+    this.membershipMessage =
+      '¡Tu membresía se ha activado correctamente!';
+
+    // Cierra el modal.
+    this.closeMembershipModal();
+
+  }
+}
+
