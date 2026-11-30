@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 
 import { authGuard } from './core/guards/auth.guard';
 import { guestGuard } from './core/guards/guest.guard';
+import { membershipGuard } from './core/guards/membership.guard';
 
 export const routes: Routes = [
 
@@ -38,6 +39,15 @@ export const routes: Routes = [
         loadComponent: () =>
             import('./features/profile/profile')
                 .then(m => m.Profile)
-    }
+    },
+
+    // Personalizador de rutinas para usuarios con membresía.
+    {
+        path: 'rutinas',
+        canActivate: [authGuard, membershipGuard],
+        loadComponent: () =>
+            import('./features/routines/routines')
+                .then(m => m.Routines)
+    },
 
 ];

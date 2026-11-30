@@ -535,3 +535,26 @@
     }
 
 }
+
+/* ==========================================
+   ENLACES DE NAVEGACIÓN ACTIVOS
+   ========================================== */
+
+.nav-links a {
+    white-space: nowrap;
+}
+
+.nav-links a i {
+    margin-right: 5px;
+}
+
+.nav-links a.active-link {
+    color: var(--yellow);
+    font-weight: 600;
+}
+
+.nav-links a:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 5px;
+    border-radius: 3px;
+}

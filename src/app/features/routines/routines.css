@@ -1,0 +1,643 @@
+/* ==========================================
+   CONTENEDOR PRINCIPAL
+   ========================================== */
+
+.routines {
+    min-height: 70vh;
+    padding: 80px 24px 120px;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.routines h1 {
+    margin: 0 0 16px;
+    text-align: center;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.routines-description {
+    margin: 0 0 48px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.routine-builder {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+
+/* ==========================================
+   PANELES
+   ========================================== */
+
+.exercise-library,
+.routine-workspace {
+    min-width: 0;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.exercise-library h2,
+.routine-workspace h2 {
+    margin: 0 0 24px;
+    font-size: 1.3rem;
+}
+
+.exercise-library h2 i,
+.routine-workspace h2 i {
+    margin-right: 8px;
+    color: var(--yellow);
+}
+
+
+/* ==========================================
+   BUSCADOR Y FILTROS
+   ========================================== */
+
+.exercise-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.exercise-search i {
+    color: var(--muted);
+}
+
+.exercise-search input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 0.95rem;
+}
+
+.exercise-search:focus-within {
+    border-color: var(--yellow);
+}
+
+.exercise-search input:focus {
+    outline: none;
+}
+
+.muscle-filter,
+.library-information select {
+    width: 100%;
+    padding: 10px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-transform: capitalize;
+}
+
+.muscle-filter {
+    margin-top: 12px;
+}
+
+.exercise-counter {
+    margin: 16px 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   BIBLIOTECA DE EJERCICIOS
+   ========================================== */
+
+.library-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    max-height: 520px;
+    overflow-y: auto;
+    padding-right: 8px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #555555 var(--bg);
+}
+ 
+.library-card {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    gap: 14px;
+    padding: 12px;
+
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    cursor: grab;
+    user-select: none;
+
+    transition: border-color 0.2s ease;
+}
+
+.library-card:hover {
+    border-color: var(--yellow);
+}
+
+.library-card:active {
+    cursor: grabbing;
+}
+
+.library-card img {
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+.library-card select {
+    cursor: pointer;
+}
+
+.library-card img {
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+    object-fit: contain;
+    background: var(--bg);
+    border-radius: 8px;
+}
+
+.library-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.library-information h3 {
+    margin: 0 0 8px;
+    font-size: 0.95rem;
+    text-transform: capitalize;
+    overflow-wrap: anywhere;
+}
+
+.library-information p {
+    margin: 0 0 10px;
+    color: var(--yellow);
+    font-size: 0.8rem;
+    text-transform: capitalize;
+}
+
+.library-information select {
+    font-size: 0.8rem;
+}
+
+.btn-add {
+    width: 100%;
+    margin-top: 8px;
+    padding: 8px;
+    background: transparent;
+    border: 1px solid var(--yellow);
+    border-radius: 6px;
+    color: var(--yellow);
+    cursor: pointer;
+}
+
+.btn-add:hover {
+    background: var(--yellow);
+    color: var(--bg);
+}
+
+.drag-handle {
+    padding: 8px;
+    color: var(--muted);
+    cursor: grab;
+    touch-action: none;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
+
+
+/* ==========================================
+   PERSONALIZADOR DE RUTINAS
+   ========================================== */
+
+.workspace-description {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+}
+
+.routine-category {
+    padding: 16px;
+    margin-bottom: 18px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.category-header h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--yellow);
+}
+
+.category-header span {
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+.routine-dropzone {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    justify-items: center;
+    justify-content: start;
+    gap: 12px;
+
+    min-height: 100px;
+    padding: 10px;
+
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.empty-dropzone {
+    grid-column: 1 / -1;
+
+    padding: 24px 12px;
+    text-align: center;
+
+    color: var(--muted);
+    pointer-events: none;
+}
+
+.empty-dropzone i {
+    font-size: 1.3rem;
+}
+
+.empty-dropzone p {
+    margin: 10px 0 0;
+    font-size: 0.8rem;
+}
+
+/* ==========================================
+   TARJETAS DE EJERCICIOS EN LAS RUTINAS
+   ========================================== */
+
+.routine-exercise {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    width: 100%;
+    max-width: 200px;
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: 0;
+    margin: 0;
+
+    overflow: hidden;
+
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    cursor: grab;
+    user-select: none;
+
+    transition: border-color 0.2s ease;
+}
+
+.routine-exercise:hover {
+    border-color: var(--yellow);
+}
+
+.routine-exercise:active {
+    cursor: grabbing;
+}
+
+
+/* ==========================================
+   IMAGEN DEL EJERCICIO
+   ========================================== */
+
+.routine-image {
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.routine-image img {
+    display: block;
+    width: 100%;
+    height: 120px;
+
+    object-fit: contain;
+    background: #ffffff;
+
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+
+/* Indicador visual de arrastre */
+
+.routine-drag-icon {
+    position: absolute;
+
+    top: 10px;
+    right: 10px;
+
+    padding: 8px 12px;
+
+    background: rgba(0, 0, 0, 0.75);
+    color: var(--yellow);
+
+    border-radius: 6px;
+}
+
+
+/* ==========================================
+   INFORMACIÓN DEL EJERCICIO
+   ========================================== */
+
+.routine-information {
+    padding: 16px;
+}
+
+.routine-information h4 {
+    margin: 0 0 10px;
+
+    font-size: 0.95rem;
+    line-height: 1.4;
+
+    text-transform: capitalize;
+    overflow-wrap: anywhere;
+}
+
+.routine-muscle {
+    margin: 0;
+
+    color: var(--yellow);
+    font-size: 0.85rem;
+
+    text-transform: capitalize;
+}
+
+
+.exercise-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    gap: 8px;
+
+    margin-top: 14px;
+    padding-top: 10px;
+
+    border-top: 1px solid var(--border);
+}
+
+.exercise-actions button {
+    padding: 6px;
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    cursor: pointer;
+}
+
+.exercise-actions button:hover {
+    color: var(--yellow);
+}
+
+.exercise-actions button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.exercise-actions .btn-remove:hover {
+    color: #ef4444;
+}
+
+
+/* ==========================================
+   ANGULAR CDK - ANIMACIONES
+   ========================================== */
+
+.cdk-drag-preview {
+    box-sizing: border-box;
+
+    background: var(--surface-2);
+    color: var(--text);
+
+    border: 2px solid var(--yellow);
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 20px rgba(255, 215, 0, 0.25),
+        0 12px 30px rgba(0, 0, 0, 0.5);
+
+    cursor: grabbing;
+}
+.cdk-drag-placeholder {
+    opacity: 0.2;
+}
+
+.cdk-drag-animating {
+    transition: transform 250ms ease;
+}
+
+.routine-dropzone.cdk-drop-list-receiving {
+    border-color: var(--yellow);
+    background: rgba(255, 215, 0, 0.05);
+}
+
+.cdk-drop-list-dragging .routine-exercise:not(.cdk-drag-placeholder) {
+    transition: transform 250ms ease;
+}
+
+
+/* ==========================================
+   ESTADOS Y ATRIBUCIÓN
+   ========================================== */
+
+.loading-message,
+.error-message,
+.empty-message {
+    padding: 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.btn-retry {
+    padding: 10px 20px;
+    background: var(--yellow);
+    color: var(--bg);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.api-attribution {
+    margin: 40px 0 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.api-attribution a {
+    color: var(--yellow);
+    text-decoration: none;
+}
+
+.routines button:focus-visible,
+.routines select:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 900px) {
+
+    .routine-builder {
+        grid-template-columns: 1fr;
+    }
+
+    .library-list {
+        max-height: 450px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .routines {
+        padding: 64px 16px 100px;
+    }
+
+    .exercise-library,
+    .routine-workspace {
+        padding: 14px;
+    }
+
+    .library-card {
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .library-card img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .routine-category {
+        padding: 10px;
+    }
+
+    .exercise-actions {
+        gap: 0;
+    }
+
+    .routine-image img {
+    height: 120px;
+    }
+
+    .routine-information {
+        padding: 12px;
+    }
+
+    .routine-information h4 {
+        font-size: 0.85rem;
+    }
+
+    .exercise-actions button {
+        padding: 10px;
+    }
+
+    .routine-dropzone {
+        grid-template-columns: minmax(0, 200px);
+        justify-content: center;
+    }
+
+}
+@media (prefers-reduced-motion: reduce) {
+
+    .cdk-drag-animating,
+    .cdk-drop-list-dragging .routine-exercise,
+    .library-card,
+    .routine-exercise,
+    .routine-dropzone {
+        transition: none;
+    }
+
+}
+
+/* ==========================================
+   BIBLIOTECA FIJA DURANTE EL DESPLAZAMIENTO
+   ========================================== */
+
+@media (min-width: 901px) {
+
+    .exercise-library {
+        position: sticky;
+        top: 120px;
+    }
+
+    .library-list {
+        max-height: clamp(180px, calc(100dvh - 440px), 520px);
+    }
+
+}
+
+/* ==========================================
+   ESTADO DEL GUARDADO AUTOMÁTICO
+   ========================================== */
+
+.save-status {
+    margin-top: 20px;
+
+    text-align: right;
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+.save-status p {
+    margin: 0;
+}
+
+.save-status i {
+    margin-right: 5px;
+}
+
+.save-success i {
+    color: #4ade80;
+}
+
+.save-error {
+    color: #ef4444;
+}

@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal, computed } from '@angular/core';
 import { AuthService } from './auth.service';
 import { Membership, MembershipPlan } from '../models/membership.model';
 
@@ -7,18 +7,42 @@ import { Membership, MembershipPlan } from '../models/membership.model';
 })
 export class MembershipService {
 
-    // Inyección del servicio de autenticación.
     private readonly authService = inject(AuthService);
 
-    // Clave utilizada en localStorage.
     private readonly MEMBERSHIPS_KEY = 'tugym_memberships';
+
+
+    // ==========================================
+    // ESTADO REACTIVO DE MEMBRESÍAS
+    // ==========================================
+
+    // Almacena las membresías existentes.
+    private readonly memberships = signal<Membership[]>(
+        this.getMemberships()
+    );
+
+    // Obtiene automáticamente la membresía del usuario actual.
+    readonly membership = computed<Membership | null>(() => {
+
+        const user = this.authService.user();
+
+        if (!user) {
+
+            return null;
+
+        }
+
+        return this.memberships().find(
+            membership => membership.userId === user.id
+        ) ?? null;
+
+    });
 
 
     // ==========================================
     // ALMACENAMIENTO DE MEMBRESÍAS
     // ==========================================
 
-    // Recupera todas las membresías almacenadas.
     private getMemberships(): Membership[] {
 
         const memberships = localStorage.getItem(
@@ -29,13 +53,16 @@ export class MembershipService {
 
     }
 
-    // Guarda el arreglo de membresías.
     private saveMemberships(memberships: Membership[]): void {
 
+        // Guarda las membresías en localStorage.
         localStorage.setItem(
             this.MEMBERSHIPS_KEY,
             JSON.stringify(memberships)
         );
+
+        // Actualiza el estado reactivo.
+        this.memberships.set(memberships);
 
     }
 
@@ -46,25 +73,22 @@ export class MembershipService {
 
     activateMembership(planId: MembershipPlan): boolean {
 
-        // Recupera el usuario autenticado.
         const user = this.authService.user();
 
-        // No permite activar membresías sin sesión.
         if (!user) {
 
             return false;
 
         }
 
-        // Recupera las membresías existentes.
-        const memberships = this.getMemberships();
+        // Crea una copia del arreglo actual.
+        const memberships = [...this.memberships()];
 
-        // Busca si el usuario ya tiene una membresía.
         const existingIndex = memberships.findIndex(
             membership => membership.userId === user.id
         );
 
-        // Si ya tiene el mismo plan, no lo duplicamos.
+        // Evita duplicar una membresía existente.
         if (
             existingIndex !== -1 &&
             memberships[existingIndex].planId === planId
@@ -74,7 +98,6 @@ export class MembershipService {
 
         }
 
-        // Construye la nueva membresía.
         const newMembership: Membership = {
 
             userId: user.id,
@@ -83,19 +106,17 @@ export class MembershipService {
 
         };
 
-        // Si ya existe una membresía, la reemplaza.
+        // Reemplaza o agrega la membresía.
         if (existingIndex !== -1) {
 
             memberships[existingIndex] = newMembership;
 
         } else {
 
-            // Si no existe, agrega una nueva.
             memberships.push(newMembership);
 
         }
 
-        // Actualiza localStorage.
         this.saveMemberships(memberships);
 
         return true;
@@ -109,20 +130,7 @@ export class MembershipService {
 
     getMembership(): Membership | null {
 
-        const user = this.authService.user();
-
-        if (!user) {
-
-            return null;
-
-        }
-
-        // Busca únicamente la membresía del usuario actual.
-        const membership = this.getMemberships().find(
-            membership => membership.userId === user.id
-        );
-
-        return membership ?? null;
+        return this.membership();
 
     }
 
@@ -133,7 +141,7 @@ export class MembershipService {
 
     hasMembership(): boolean {
 
-        return this.getMembership() !== null;
+        return this.membership() !== null;
 
     }
 
@@ -152,12 +160,10 @@ export class MembershipService {
 
         }
 
-        // Conserva las membresías de los demás usuarios.
-        const memberships = this.getMemberships().filter(
+        const memberships = this.memberships().filter(
             membership => membership.userId !== user.id
         );
 
-        // Actualiza localStorage.
         this.saveMemberships(memberships);
 
     }
