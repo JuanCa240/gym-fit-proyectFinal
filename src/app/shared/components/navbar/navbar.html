@@ -43,8 +43,11 @@
             fragment="planes"
             (click)="closeMenu()"
         >
+           <i class="fa-solid fa-credit-card" aria-hidden="true"></i>
             Planes
         </a>
+
+        
 
         @if (hasAccess('basico')) {
 
@@ -120,6 +123,7 @@
             ariaCurrentWhenActive="page"
             (click)="closeMenu()"
         >
+            <i class="fa-solid fa-file-contract" aria-hidden="true"></i>
             Términos
         </a>
 
@@ -128,6 +132,7 @@
             href="#contacto"
             (click)="closeMenu()"
         >
+            <i class="fa-solid fa-headset" aria-hidden="true"></i>
             Contacto
         </a>
 

@@ -302,13 +302,19 @@
   font-weight: 700;
 
   cursor: pointer;
-
+  text-decoration: none;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 
   transition:
     transform 0.25s ease,
     background-color 0.25s ease,
     box-shadow 0.25s ease;
+}
+
+/* Accesibilidad del botón flotante */
+.floating-contact:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 4px;
 }
 
 /* Icono de WhatsApp */
