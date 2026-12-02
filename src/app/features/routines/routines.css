@@ -9,18 +9,6 @@
     color: var(--text);
 }
 
-.routines h1 {
-    margin: 0 0 16px;
-    text-align: center;
-    font-size: clamp(1.8rem, 3vw, 2.4rem);
-}
-
-.routines-description {
-    margin: 0 0 48px;
-    text-align: center;
-    color: var(--muted);
-}
-
 .routine-builder {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);

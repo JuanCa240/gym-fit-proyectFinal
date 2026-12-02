@@ -1,8 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, DestroyRef } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import {ReactiveFormsModule,FormGroup,FormControl,Validators,AbstractControl,ValidationErrors} from '@angular/forms';
 import {EMAIL_PATTERN,FULL_NAME_MIN_LENGTH,FULL_NAME_PATTERN,getPasswordRequirements,passwordValidator} from '../../core/validators/auth.validators';
 import { AuthService } from '../../core/services/auth.service';
+import { FormDraftService } from '../../core/services/form-draft.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 
 @Component({
@@ -17,6 +19,8 @@ export class Register {
      // Inyección de dependencias.
     private readonly authService = inject(AuthService);
     private readonly router = inject(Router);
+    private readonly formDraftService = inject(FormDraftService);
+    private readonly destroyRef = inject(DestroyRef);
 
     // Control de visibilidad de las contraseñas.
     showPassword: boolean = false;
@@ -63,6 +67,65 @@ export class Register {
     }, {
         validators: this.passwordMatchValidator
     });
+
+    constructor() {
+
+    // Recupera el borrador almacenado.
+    const draft = this.formDraftService.getDraft('register');
+
+    if (draft) {
+
+        this.registerForm.patchValue({
+
+            fullName: draft.fullName || '',
+            email: draft.email
+
+        }, {
+            emitEvent: false
+        });
+
+    }
+
+    // Guarda los cambios del nombre completo.
+        this.registerForm.controls.fullName.valueChanges
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe(() => {
+
+                this.saveFormDraft();
+
+            });
+
+        // Guarda los cambios del correo electrónico.
+        this.registerForm.controls.email.valueChanges
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe(() => {
+
+                this.saveFormDraft();
+
+            });
+
+    }
+
+    // ==========================================
+    // PERSISTENCIA DEL FORMULARIO
+    // ==========================================
+
+    private saveFormDraft(): void {
+
+        const fullName =
+            this.registerForm.controls.fullName.value || '';
+
+        const email =
+            this.registerForm.controls.email.value || '';
+
+        this.formDraftService.saveDraft('register', {
+
+            fullName,
+            email
+
+        });
+
+    }
 
     // Obtiene los requisitos dinámicos de la contraseña.
     get passwordRequirements() {
@@ -134,7 +197,19 @@ export class Register {
             // Si el registro fue exitoso.
             if (result.success) {
 
-                this.registerForm.reset();
+                // Elimina el borrador almacenado.
+                this.formDraftService.clearDraft('register');
+
+                // Reinicia el formulario sin emitir cambios.
+                this.registerForm.reset({
+                    fullName: '',
+                    email: '',
+                    password: '',
+                    confirmPassword: '',
+                    acceptTerms: false
+                }, {
+                    emitEvent: false
+                });
 
                 this.showPassword = false;
                 this.showConfirmPassword = false;

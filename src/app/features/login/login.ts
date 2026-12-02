@@ -3,6 +3,8 @@ import { Router, RouterLink } from '@angular/router';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators} from '@angular/forms';
 import {EMAIL_PATTERN} from '../../core/validators/auth.validators';
 import { AuthService } from '../../core/services/auth.service';
+import { FormDraftService } from '../../core/services/form-draft.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
     selector: 'app-login',
@@ -20,12 +22,12 @@ export class Login {
     private readonly authService = inject(AuthService);
     private readonly router = inject(Router);
     private readonly destroyRef = inject(DestroyRef);
+    private readonly formDraftService = inject(FormDraftService);
 
     // Indica si el componente ha sido destruido.
     private isDestroyed: boolean = false;
 
     constructor() {
-
         // Detecta cuando el usuario abandona el componente.
         this.destroyRef.onDestroy(() => {
 
@@ -33,6 +35,33 @@ export class Login {
 
         });
 
+        // Recupera el borrador almacenado.
+        const draft = this.formDraftService.getDraft('login');
+
+        if (draft) {
+
+            this.loginForm.patchValue({
+
+                email: draft.email
+
+            }, {
+                emitEvent: false
+            });
+
+        }
+
+        // Guarda automáticamente los cambios del correo.
+        this.loginForm.controls.email.valueChanges
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe(email => {
+
+                this.formDraftService.saveDraft('login', {
+
+                    email: email || ''
+
+                });
+
+            });
     }
 
     // ==========================================
@@ -110,10 +139,15 @@ export class Login {
             this.isSuccess = result.success;
 
             // Inicio de sesión exitoso.
-            if (result.success) {
+           if (result.success) {
 
-                // Limpia el formulario.
-                this.loginForm.reset();
+                // Elimina el borrador almacenado.
+                this.formDraftService.clearDraft('login');
+
+                // Limpia el formulario sin volver a guardar el borrador.
+                this.loginForm.reset({}, {
+                    emitEvent: false
+                });
 
                 // Oculta nuevamente la contraseña.
                 this.showPassword = false;

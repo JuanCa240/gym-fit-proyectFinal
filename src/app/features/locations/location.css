@@ -11,45 +11,6 @@
 
 
 /* ==========================================
-   ENCABEZADO
-   ========================================== */
-
-.locations-header {
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.vip-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
-    border: 1px solid var(--yellow);
-    border-radius: 30px;
-    color: var(--yellow);
-    font-size: 12px;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-}
-
-.locations-header h1 {
-    font-size: clamp(32px, 5vw, 48px);
-    margin: 20px 0 12px;
-}
-
-.locations-header h1 span {
-    color: var(--yellow);
-}
-
-.locations-header p {
-    color: var(--muted);
-    line-height: 1.6;
-    margin: 0;
-}
-
-
-/* ==========================================
    BOTONES
    ========================================== */
 
