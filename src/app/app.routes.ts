@@ -89,6 +89,20 @@ export const routes: Routes = [
                 .then(m => m.Nutrition)
     },
 
+    // Mapa de sedes exclusivo del plan VIP.
+    {
+        path: 'sedes',
+        canActivate: [authGuard, membershipGuard],
+
+        data: {
+            requiredPlan: 'vip'
+        },
+
+        loadComponent: () =>
+            import('./features/locations/location')
+                .then(m => m.Locations)
+    },
+
     // Página 404 para rutas inexistentes.
     {
         path: '**',
