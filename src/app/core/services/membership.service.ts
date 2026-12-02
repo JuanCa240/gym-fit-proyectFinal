@@ -1,6 +1,6 @@
 import { Injectable, inject, signal, computed } from '@angular/core';
 import { AuthService } from './auth.service';
-import { Membership, MembershipPlan } from '../models/membership.model';
+import {Membership,MembershipPlan,PLAN_LEVELS} from '../models/membership.model';
 
 @Injectable({
     providedIn: 'root'
@@ -35,6 +35,22 @@ export class MembershipService {
         return this.memberships().find(
             membership => membership.userId === user.id
         ) ?? null;
+
+    });
+
+    // Obtiene el nivel de acceso del usuario actual.
+    readonly membershipLevel = computed<number>(() => {
+
+        const membership = this.membership();
+
+        // Si no tiene membresía, su nivel es cero.
+        if (!membership) {
+
+            return 0;
+
+        }
+
+        return PLAN_LEVELS[membership.planId] ?? 0;
 
     });
 
@@ -142,6 +158,19 @@ export class MembershipService {
     hasMembership(): boolean {
 
         return this.membership() !== null;
+
+    }
+
+    // ==========================================
+    // VERIFICAR NIVEL DE ACCESO
+    // ==========================================
+
+    // Comprueba si el usuario tiene el nivel requerido.
+    hasAccess(requiredPlan: MembershipPlan): boolean {
+
+        const requiredLevel = PLAN_LEVELS[requiredPlan];
+
+        return this.membershipLevel() >= requiredLevel;
 
     }
 

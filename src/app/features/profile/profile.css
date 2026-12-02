@@ -261,3 +261,259 @@
     }
 
 }
+
+/* ============================================
+   GESTIÓN DE MEMBRESÍAS
+   ============================================ */
+
+.profile-membership h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 0 0 18px;
+
+    color: var(--text);
+    font-size: 18px;
+}
+
+.profile-membership h3 i {
+    color: var(--yellow);
+}
+
+.membership-information {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 18px;
+
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.membership-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.membership-information strong {
+    color: var(--yellow);
+    font-size: 17px;
+}
+
+.membership-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    color: #4ade80;
+    font-size: 12px;
+}
+
+.membership-information p {
+    margin: 0 0 8px;
+
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ============================================
+   BOTONES DE MEMBRESÍA
+   ============================================ */
+
+.btn-change-membership,
+.btn-cancel-membership,
+.btn-confirm-cancel,
+.btn-keep-membership {
+    display: block;
+
+    width: 100%;
+    padding: 12px;
+
+    box-sizing: border-box;
+
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.btn-change-membership {
+    background-color: var(--yellow);
+    border: 1px solid var(--yellow);
+    color: var(--bg);
+}
+
+.btn-change-membership:hover {
+    background-color: var(--yellow-hover);
+}
+
+.btn-cancel-membership {
+    background-color: transparent;
+    border: 1px solid #ff5252;
+    color: #ff5252;
+}
+
+.btn-cancel-membership:hover {
+    background-color: rgba(255, 82, 82, 0.10);
+}
+
+.membership-feedback {
+    margin: 16px 0 0;
+
+    color: #4ade80;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ============================================
+   MODAL DE DESACTIVACIÓN
+   ============================================ */
+
+.cancel-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background-color: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+}
+
+.cancel-modal {
+    width: 100%;
+    max-width: 400px;
+    max-height: calc(100dvh - 40px);
+
+    overflow-y: auto;
+    box-sizing: border-box;
+
+    padding: 30px;
+
+    background-color: var(--surface);
+    border: 1px solid #ff5252;
+    border-radius: 16px;
+
+    text-align: center;
+
+    box-shadow: 0 0 30px rgba(255, 82, 82, 0.12);
+}
+
+.cancel-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 22px;
+
+    background-color: rgba(255, 82, 82, 0.10);
+    border-radius: 50%;
+
+    color: #ff5252;
+    font-size: 30px;
+}
+
+.cancel-modal h2 {
+    margin: 0 0 18px;
+
+    color: var(--text);
+    font-size: 23px;
+}
+
+.cancel-modal p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.cancel-modal strong {
+    color: var(--yellow);
+}
+
+.cancel-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    margin-top: 24px;
+}
+
+.btn-confirm-cancel {
+    background-color: #ff5252;
+    border: 1px solid #ff5252;
+    color: #121212;
+}
+
+.btn-confirm-cancel:hover {
+    background-color: #ff7373;
+}
+
+.btn-keep-membership {
+    background-color: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn-keep-membership:hover {
+    background-color: var(--surface-2);
+}
+
+
+/* ============================================
+   ACCESIBILIDAD Y RESPONSIVE
+   ============================================ */
+
+.profile-membership button:focus-visible,
+.profile-membership a:focus-visible,
+.cancel-modal button:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+
+    .membership-information {
+        padding: 14px;
+    }
+
+    .cancel-modal {
+        padding: 24px 20px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .btn-change-membership,
+    .btn-cancel-membership,
+    .btn-confirm-cancel,
+    .btn-keep-membership {
+        transition: none;
+    }
+
+}

@@ -489,3 +489,23 @@
   color: #4ade80;
   font-size: 0.95rem;
 }
+
+/* ==========================================
+   MEMBRESÍA ACTIVA
+   ========================================== */
+
+.plan-card.active-membership {
+    border-color: var(--yellow);
+
+    box-shadow:
+        0 0 18px rgba(255, 215, 0, 0.15);
+}
+
+.plan-card.active-membership .btn-plan {
+    background-color: var(--yellow);
+    color: var(--bg);
+}
+
+.btn-plan:disabled {
+    cursor: default;
+}

@@ -1,0 +1,314 @@
+<main class="calendar-page">
+
+    <!-- Encabezado principal -->
+    <header class="calendar-heading">
+
+        <span class="pro-badge">
+            <i class="fa-solid fa-crown"></i>
+            Plan Pro
+        </span>
+
+        <h1>Calendario de <span>entrenamiento</span></h1>
+
+        <p>
+            Organiza tus rutinas y planifica tus entrenamientos.
+        </p>
+
+    </header>
+
+
+    <div class="calendar-layout">
+
+        <!-- ==========================================
+             CALENDARIO MENSUAL
+             ========================================== -->
+
+        <section class="calendar-panel">
+
+            <!-- Navegación entre meses -->
+            <div class="calendar-navigation">
+
+                <button
+                    class="btn-navigation"
+                    type="button"
+                    aria-label="Mes anterior"
+                    (click)="previousMonth()"
+                >
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <h2>{{ monthName }} {{ currentYear }}</h2>
+
+                <button
+                    class="btn-navigation"
+                    type="button"
+                    aria-label="Mes siguiente"
+                    (click)="nextMonth()"
+                >
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </div>
+
+            <!-- Regresar a la fecha actual -->
+            <button
+                class="btn-today"
+                type="button"
+                (click)="goToToday()"
+            >
+                <i class="fa-solid fa-calendar-day"></i>
+                Hoy
+            </button>
+
+
+            <!-- Días de la semana -->
+            <div class="calendar-weekdays">
+
+                @for (weekDay of weekDays; track weekDay) {
+
+                    <span>{{ weekDay }}</span>
+
+                }
+
+            </div>
+
+
+            <!-- Días del mes -->
+            <div class="calendar-grid">
+
+                @for (day of calendarDays; track $index) {
+
+                    @if (day !== null) {
+
+                        <button
+                            class="calendar-day"
+                            type="button"
+                            [class.today]="isToday(day)"
+                            [class.selected]="selectedDay === day"
+                            [class.has-workout]="getWorkout(day) !== null"
+                            [attr.aria-pressed]="selectedDay === day"
+                            (click)="selectDay(day)"
+                        >
+
+                            <span class="day-number">
+                                {{ day }}
+                            </span>
+
+                            <!-- Entrenamiento programado -->
+                            @if (getWorkout(day); as workout) {
+
+                                <span class="workout-label">
+
+                                    <i class="fa-solid fa-dumbbell"></i>
+
+                                    <span class="workout-name">
+                                        {{ getRoutineName(workout.routineId) }}
+                                    </span>
+
+                                </span>
+
+                            }
+
+                        </button>
+
+                    } @else {
+
+                        <div
+                            class="calendar-day empty-day"
+                            aria-hidden="true"
+                        ></div>
+
+                    }
+
+                }
+
+            </div>
+
+
+            <!-- Leyenda del calendario -->
+            <div class="calendar-legend">
+
+                <span>
+                    <span class="legend-dot today-dot"></span>
+                    Hoy
+                </span>
+
+                <span>
+                    <span class="legend-dot selected-dot"></span>
+                    Fecha seleccionada
+                </span>
+
+                <span>
+                    <span class="legend-dot workout-dot"></span>
+                    Entrenamiento
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             PANEL DE ENTRENAMIENTO
+             ========================================== -->
+
+        <section class="schedule-panel">
+
+            <h2>
+                <i class="fa-solid fa-calendar-check"></i>
+                Mi entrenamiento
+            </h2>
+
+            <p class="selected-date">
+                {{ selectedDay }} de {{ monthName }} de {{ currentYear }}
+            </p>
+
+
+            <!-- Entrenamiento existente -->
+            @if (selectedWorkout; as workout) {
+
+                <div class="scheduled-workout">
+
+                    <div class="scheduled-icon">
+                        <i class="fa-solid fa-dumbbell"></i>
+                    </div>
+
+                    <div class="scheduled-information">
+
+                        <strong>
+                            {{ getRoutineName(workout.routineId) }}
+                        </strong>
+
+                        <span>Entrenamiento programado</span>
+
+                    </div>
+
+                    <button
+                        class="btn-remove-workout"
+                        type="button"
+                        aria-label="Eliminar entrenamiento"
+                        (click)="removeWorkout()"
+                    >
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+
+                </div>
+
+            } @else {
+
+                <div class="empty-workout">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    <p>
+                        No tienes entrenamientos programados
+                        para esta fecha.
+                    </p>
+
+                </div>
+
+            }
+
+
+            <!-- Selector de rutinas -->
+            @if (routines.length > 0) {
+
+                <div class="schedule-form">
+
+                    <label for="routine-select">
+                        Selecciona una rutina
+                    </label>
+
+                    <select
+                        id="routine-select"
+                        [(ngModel)]="selectedRoutineId"
+                    >
+
+                        <option value="">
+                            Seleccionar rutina
+                        </option>
+
+                        @for (routine of routines; track routine.id) {
+
+                            <option [value]="routine.id">
+
+                                {{ routine.name }}
+                                ({{ routine.exercises.length }} ejercicios)
+
+                            </option>
+
+                        }
+
+                    </select>
+
+                    <button
+                        class="btn-schedule"
+                        type="button"
+                        [disabled]="!selectedRoutineId"
+                        (click)="scheduleWorkout()"
+                    >
+
+                        <i
+                            class="fa-solid"
+                            [class.fa-pen]="selectedWorkout"
+                            [class.fa-plus]="!selectedWorkout"
+                        ></i>
+
+                        {{
+                            selectedWorkout
+                                ? 'Actualizar entrenamiento'
+                                : 'Programar entrenamiento'
+                        }}
+
+                    </button>
+
+                </div>
+
+            } @else {
+
+                <!-- Usuario sin rutinas disponibles -->
+                <div class="no-routines">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <p>
+                        Primero debes guardar una rutina con
+                        al menos un ejercicio.
+                    </p>
+
+                    <a routerLink="/rutinas">
+                        Crear mi rutina
+                    </a>
+
+                </div>
+
+            }
+
+
+            <!-- Mensajes de confirmación o error -->
+            @if (feedbackMessage) {
+
+                <div
+                    class="calendar-feedback"
+                    [class.success]="feedbackType === 'success'"
+                    [class.error]="feedbackType === 'error'"
+                    role="status"
+                >
+
+                    <i
+                        class="fa-solid"
+                        [class.fa-circle-check]="feedbackType === 'success'"
+                        [class.fa-circle-exclamation]="feedbackType === 'error'"
+                    ></i>
+
+                    {{ feedbackMessage }}
+
+                </div>
+
+            }
+
+        </section>
+
+    </div>
+
+</main>

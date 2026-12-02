@@ -89,18 +89,87 @@
                         ></i>
 
                         <span>{{ currentUser.email }}</span>
-
                     </div>
-
                 </div>
-
             </div>
 
 
-            <!-- Separador -->
-            <div class="profile-divider"></div>
+            <!-- Información de la membresía -->
+            <section class="profile-membership">
+                <h3>
+                    <i
+                        class="fa-solid fa-dumbbell"
+                        aria-hidden="true"
+                    ></i>
 
+                    Mi membresía
+                </h3>
 
+                @if (membership()) {
+
+                    <div class="membership-information">
+
+                        <div class="membership-header">
+
+                            <strong>Plan {{ membershipName }}</strong>
+
+                            <span class="membership-status">
+                                <i class="fa-solid fa-circle-check"></i>
+                                Activa
+                            </span>
+                        </div>
+
+                <p> Actualmente tienes acceso a los beneficios del plan {{ membershipName }}. </p>
+                <a
+                    class="btn-change-membership"
+                    routerLink="/"
+                    fragment="planes"
+                >
+                    Cambiar membresía
+                </a>
+
+                <button
+                    class="btn-cancel-membership"
+                    type="button"
+                    (click)="openCancelModal()"
+                >
+                    Desactivar membresía
+                </button>
+            </div>
+
+        } @else {
+
+            <div class="membership-information">
+
+                <strong>Sin membresía activa</strong>
+
+                <p> Explora nuestros planes y selecciona una membresía para comenzar. </p>
+
+                <a
+                    class="btn-change-membership"
+                    routerLink="/"
+                    fragment="planes"
+                >
+                    Explorar planes
+                </a>
+            </div>
+        }
+
+        @if (membershipMessage) {
+
+            <p class="membership-feedback" role="status">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                {{ membershipMessage }}
+
+            </p>
+        }
+
+    </section>
+
+    <div class="profile-divider"></div>
+        
             <!-- Cerrar sesión -->
             <button
                 class="btn-logout"
@@ -114,11 +183,73 @@
                 ></i>
 
                 Cerrar sesión
-
             </button>
+        </section>
+    }
+</main>
+
+<!-- Modal de desactivación de membresía -->
+@if (showCancelModal) {
+
+    <div
+        class="cancel-overlay"
+        (click)="closeCancelModal()"
+        (keydown.escape)="closeCancelModal()"
+    >
+
+        <section
+            class="cancel-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cancel-modal-title"
+            (click)="$event.stopPropagation()"
+        >
+
+            <div class="cancel-icon">
+
+                <i
+                    class="fa-solid fa-circle-exclamation"
+                    aria-hidden="true"
+                ></i>
+
+            </div>
+
+            <h2 id="cancel-modal-title">
+                ¿Desactivar membresía?
+            </h2>
+
+            <p>
+                Perderás el acceso a los beneficios del
+                plan <strong>{{ membershipName }}</strong>.
+            </p>
+
+            <p>
+                Tu cuenta y tus rutinas guardadas
+                se conservarán.
+            </p>
+
+            <div class="cancel-actions">
+
+                <button
+                    class="btn-confirm-cancel"
+                    type="button"
+                    (click)="confirmCancellation()"
+                >
+                    Sí, desactivar membresía
+                </button>
+
+                <button
+                    class="btn-keep-membership"
+                    type="button"
+                    (click)="closeCancelModal()"
+                >
+                    Conservar membresía
+                </button>
+
+            </div>
 
         </section>
 
-    }
+    </div>
 
-</main>
+}
