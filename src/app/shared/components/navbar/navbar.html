@@ -85,9 +85,31 @@
 
         }
 
+        <!-- Disponible únicamente para el plan VIP -->
+        @if (hasAccess('vip')) {
+
+            <a
+                routerLink="/nutricion"
+                routerLinkActive="active-link"
+                ariaCurrentWhenActive="page"
+                (click)="closeMenu()"
+            >
+                <i
+                    class="fa-solid fa-apple-whole"
+                    aria-hidden="true"
+                ></i>
+
+                Nutrición
+
+            </a>
+
+        }
+
         <!-- Términos y condiciones -->
         <a
-            href="#terminos"
+            routerLink="/terminos"
+            routerLinkActive="active-link"
+            ariaCurrentWhenActive="page"
             (click)="closeMenu()"
         >
             Términos

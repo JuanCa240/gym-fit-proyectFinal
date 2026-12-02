@@ -71,7 +71,8 @@ export class Plans {
   // Membresías disponibles para activación.
   readonly availablePlans: MembershipPlan[] = [
       'basico',
-      'pro'
+      'pro',
+      'vip'
   ];
 
   // Comprueba si una membresía está disponible.

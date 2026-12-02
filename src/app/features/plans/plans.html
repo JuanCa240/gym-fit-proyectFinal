@@ -72,85 +72,85 @@
 
 </section>
 
-<!-- Modal de inicio de sesión -->
-@if (showLoginModal) {
+  <!-- Modal de inicio de sesión -->
+  @if (showLoginModal) {
 
-  <div
-    class="membership-overlay"
-    (click)="closeLoginModal()"
-    (keydown.escape)="closeLoginModal()"
-  >
-
-    <section
-      class="membership-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="membership-modal-title"
-      (click)="$event.stopPropagation()"
+    <div
+      class="membership-overlay"
+      (click)="closeLoginModal()"
+      (keydown.escape)="closeLoginModal()"
     >
 
-      <!-- Botón cerrar -->
-      <button
-        type="button"
-        class="modal-close"
-        aria-label="Cerrar ventana"
-        (click)="closeLoginModal()"
+      <section
+        class="membership-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="membership-modal-title"
+        (click)="$event.stopPropagation()"
       >
-        <i class="fa-solid fa-xmark"></i>
-      </button>
 
-      <!-- Icono -->
-      <div class="modal-icon">
-        <i class="fa-solid fa-lock"></i>
-      </div>
-
-      <h2 id="membership-modal-title">
-        ¡Estás a un paso!
-      </h2>
-
-      <p>
-        Debes iniciar sesión para continuar con la
-        membresía <strong>{{ selectedPlanName }}</strong>
-        y disfrutar de sus beneficios.
-      </p>
-
-      <div class="modal-actions">
-
+        <!-- Botón cerrar -->
         <button
           type="button"
-          class="modal-login"
-          (click)="goToLogin()"
-        >
-          Iniciar sesión
-        </button>
-
-        <button
-          type="button"
-          class="modal-cancel"
+          class="modal-close"
+          aria-label="Cerrar ventana"
           (click)="closeLoginModal()"
         >
-          Seguir explorando
+          <i class="fa-solid fa-xmark"></i>
         </button>
 
-      </div>
+        <!-- Icono -->
+        <div class="modal-icon">
+          <i class="fa-solid fa-lock"></i>
+        </div>
 
-      <p class="modal-register">
-        ¿No tienes una cuenta?
+        <h2 id="membership-modal-title">
+          ¡Estás a un paso!
+        </h2>
 
-        <a
-          routerLink="/register"
-          (click)="closeLoginModal()"
-        >
-          Regístrate
-        </a>
+        <p>
+          Debes iniciar sesión para continuar con la
+          membresía <strong>{{ selectedPlanName }}</strong>
+          y disfrutar de sus beneficios.
+        </p>
 
-      </p>
+        <div class="modal-actions">
 
-    </section>
+          <button
+            type="button"
+            class="modal-login"
+            (click)="goToLogin()"
+          >
+            Iniciar sesión
+          </button>
 
-  </div>
+          <button
+            type="button"
+            class="modal-cancel"
+            (click)="closeLoginModal()"
+          >
+            Seguir explorando
+          </button>
 
-}
+        </div>
+
+        <p class="modal-register">
+          ¿No tienes una cuenta?
+
+          <a
+            routerLink="/register"
+            (click)="closeLoginModal()"
+          >
+            Regístrate
+          </a>
+
+        </p>
+
+      </section>
+
+    </div>
+
+  }
 
 <!-- Modal de confirmación de membresía -->
 @if (showMembershipModal) {
