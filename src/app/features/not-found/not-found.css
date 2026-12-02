@@ -1,4 +1,250 @@
-h1, p, a {
-  text-align: center;
-  display: block;
+/* ==========================================
+   CONTENEDOR PRINCIPAL DE PÁGINA 404
+   ========================================== */
+
+.not-found-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 82vh;
+    padding: 95px 24px 70px;
+    background: radial-gradient(
+        circle at 50% 0%,
+        #1c1c1c,
+        var(--bg) 65%
+    );
+}
+
+/* Tarjeta central de error */
+.not-found-card {
+    width: 100%;
+    max-width: 740px;
+    padding: 44px 36px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================
+   ILUSTRACIÓN Y CÓDIGO 404
+   ========================================== */
+
+.error-illustration {
+    display: flex;
+    justify-content: center;
+    margin: 24px 0 8px;
+}
+
+.illustration-ring {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    background-color: rgba(255, 215, 0, 0.1);
+    border: 2px solid var(--yellow);
+    border-radius: 50%;
+    color: var(--yellow);
+    font-size: 1.9rem;
+    box-shadow: 0 0 24px rgba(255, 215, 0, 0.16);
+}
+
+.illustration-ring i {
+    transform: rotate(-20deg);
+}
+
+.error-code {
+    margin: 8px 0 4px;
+    font-size: clamp(4.2rem, 12vw, 6.8rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 6px;
+    color: var(--text);
+}
+
+.error-code span {
+    color: var(--yellow);
+    text-shadow: 0 0 26px rgba(255, 215, 0, 0.35);
+}
+
+/* ==========================================
+   TEXTOS PRINCIPALES
+   ========================================== */
+
+.not-found-card h1 {
+    margin: 12px 0 14px;
+    font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+    color: var(--text);
+    line-height: 1.25;
+}
+
+.not-found-card h1 span {
+    color: var(--yellow);
+}
+
+.error-description {
+    max-width: 540px;
+    margin: 0 auto 30px;
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.65;
+}
+
+/* ==========================================
+   BOTONES DE ACCIÓN
+   ========================================== */
+
+.error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 34px;
+}
+
+.btn-home,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.btn-home {
+    background-color: var(--yellow);
+    border: 1px solid var(--yellow);
+    color: var(--bg);
+}
+
+.btn-home:hover {
+    background-color: var(--yellow-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 0 22px rgba(255, 215, 0, 0.35);
+}
+
+.btn-secondary {
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    border-color: var(--yellow);
+    color: var(--yellow);
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   SUGERENCIAS DE NAVEGACIÓN
+   ========================================== */
+
+.error-tips {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding-top: 26px;
+    border-top: 1px solid var(--border);
+    text-align: left;
+}
+
+.tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    padding: 14px;
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.tip-item i {
+    margin-top: 3px;
+    color: var(--yellow);
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+   ========================================== */
+
+.btn-home:focus-visible,
+.btn-secondary:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-home,
+    .btn-secondary {
+        transition: none;
+    }
+
+    .btn-home:hover,
+    .btn-secondary:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================
+   DISEÑO RESPONSIVE (768px Y 360px)
+   ========================================== */
+
+@media (max-width: 768px) {
+    .not-found-page {
+        padding: 85px 18px 56px;
+    }
+
+    .not-found-card {
+        padding: 36px 24px;
+    }
+
+    .error-tips {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .not-found-page {
+        padding: 76px 14px 44px;
+    }
+
+    .not-found-card {
+        padding: 28px 18px;
+    }
+
+    .illustration-ring {
+        width: 64px;
+        height: 64px;
+        font-size: 1.55rem;
+    }
+
+    .error-description {
+        font-size: 0.92rem;
+    }
+
+    .error-actions {
+        flex-direction: column;
+    }
+
+    .btn-home,
+    .btn-secondary {
+        width: 100%;
+    }
 }

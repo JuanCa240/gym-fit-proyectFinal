@@ -1,5 +1,64 @@
-<h1>404 - Página no encontrada</h1>
+<!-- Página personalizada de error 404 -->
+<main class="not-found-page">
 
-<p> Aqui se diseña una página por si la ruta de nuestro proyecto no existe</p>
+    <section class="not-found-card" aria-labelledby="titulo-404">
 
- <a routerLink="/">Volver al inicio</a> 
+        <!-- Etiqueta superior reutilizable -->
+        <span class="membership-badge">
+            <i class="fa-solid fa-dumbbell" aria-hidden="true"></i>
+            Error 404 · TuGym
+        </span>
+
+        <!-- Ilustración temática de gimnasio -->
+        <div class="error-illustration" aria-hidden="true">
+            <span class="illustration-ring">
+                <i class="fa-solid fa-dumbbell"></i>
+            </span>
+        </div>
+
+        <!-- Número 404 destacado -->
+        <p class="error-code" aria-hidden="true">4<span>0</span>4</p>
+
+        <!-- Mensaje principal y descripción -->
+        <h1 id="titulo-404">Página <span>no encontrada</span></h1>
+
+        <p class="error-description">
+            Parece que tomaste un desvío fuera de la zona de entrenamiento. La ruta que intentas visitar no existe o no está disponible en TuGym.
+        </p>
+
+        <!-- Botones de navegación -->
+        <div class="error-actions">
+            <a routerLink="/" class="btn-home">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                Volver al inicio
+            </a>
+
+            <a routerLink="/terminos" class="btn-secondary">
+                <i class="fa-solid fa-file-contract" aria-hidden="true"></i>
+                Ver términos
+            </a>
+        </div>
+
+        <!-- Sugerencias rápidas para orientar al usuario -->
+        <div class="error-tips" aria-label="Sugerencias de navegación">
+
+            <div class="tip-item">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <span>Verifica que la dirección web esté escrita correctamente.</span>
+            </div>
+
+            <div class="tip-item">
+                <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                <span>Usa la barra superior para navegar por las secciones disponibles.</span>
+            </div>
+
+            <div class="tip-item">
+                <i class="fa-solid fa-crown" aria-hidden="true"></i>
+                <span>Explora las membresías Básico, Pro y VIP desde la página de inicio.</span>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
