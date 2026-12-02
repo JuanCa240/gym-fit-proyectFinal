@@ -9,6 +9,308 @@
 
 }
 
+/* ==========================================
+   ÍNDICE RÁPIDO DE SECCIONES
+   ========================================== */
+
+.nutrition-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 34px;
+}
+
+.nutrition-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.nutrition-nav a i {
+    color: var(--yellow);
+}
+
+.nutrition-nav a:hover {
+    border-color: var(--yellow);
+    color: var(--text);
+    background-color: var(--surface-2);
+}
+
+/* ==========================================
+   SECCIONES Y ENCABEZADOS INTERNOS
+   ========================================== */
+
+.nutrition-section {
+    margin-bottom: 28px;
+    padding: 28px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    scroll-margin-top: 110px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.section-icon,
+.card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    background-color: rgba(255, 215, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 10px;
+    color: var(--yellow);
+    font-size: 1.05rem;
+}
+
+.section-heading h2 {
+    margin: 0 0 6px;
+    color: var(--text);
+    font-size: 1.35rem;
+    line-height: 1.3;
+}
+
+.section-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   PILARES Y TARJETAS DE NUTRIENTES
+   ========================================== */
+
+.pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.nutrients-grid,
+.recovery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.pillar-card,
+.nutrient-card,
+.recovery-card {
+    min-width: 0;
+    padding: 20px;
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color 0.2s ease;
+}
+
+.pillar-card:hover,
+.nutrient-card:hover,
+.recovery-card:hover {
+    border-color: rgba(255, 215, 0, 0.5);
+}
+
+.pillar-card h3,
+.nutrient-card h3,
+.recovery-card h3 {
+    margin: 14px 0 8px;
+    color: var(--text);
+    font-size: 1.05rem;
+}
+
+.pillar-card p,
+.nutrient-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.nutrient-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.nutrient-tag {
+    padding: 4px 10px;
+    background-color: rgba(255, 215, 0, 0.08);
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 999px;
+    color: var(--yellow);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* Listas de ejemplos y recuperación */
+.nutrient-examples,
+.recovery-list {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 14px 0 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.nutrient-examples li,
+.recovery-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+.nutrient-examples i,
+.recovery-list i,
+.recovery-card h3 i {
+    color: var(--yellow);
+    flex-shrink: 0;
+}
+
+.nutrient-examples i,
+.recovery-list i {
+    margin-top: 4px;
+}
+
+.recovery-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 0;
+}
+
+.recovery-list strong,
+.nutrition-table strong,
+.nutrition-disclaimer strong {
+    color: var(--text);
+}
+
+/* ==========================================
+   TABLA DE EJEMPLOS DE ALIMENTOS
+   ========================================== */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.nutrition-table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    background-color: var(--surface-2);
+    text-align: left;
+    font-size: 0.92rem;
+}
+
+.nutrition-table th,
+.nutrition-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.5;
+}
+
+.nutrition-table thead th {
+    background-color: rgba(255, 215, 0, 0.1);
+    color: var(--yellow);
+    font-weight: 700;
+}
+
+.nutrition-table tbody td {
+    color: var(--muted);
+}
+
+.nutrition-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.nutrition-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* ==========================================
+   AVISO INFORMATIVO FINAL
+   ========================================== */
+
+.nutrition-disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 20px;
+    background-color: rgba(255, 215, 0, 0.06);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    border-radius: 12px;
+}
+
+.nutrition-disclaimer i {
+    margin-top: 3px;
+    color: var(--yellow);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.nutrition-disclaimer p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   ACCESIBILIDAD
+   ========================================== */
+
+.nutrition-nav a:focus-visible,
+.table-wrapper:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nutrition-nav a,
+    .pillar-card,
+    .nutrient-card,
+    .recovery-card {
+        transition: none;
+    }
+}
+
+/* ==========================================
+   DISEÑO RESPONSIVE (768px Y 360px)
+   ========================================== */
+
+@media (max-width: 900px) {
+    .pillars-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
 
 /* Tablets */
 @media (max-width: 768px) {
@@ -17,6 +319,16 @@
 
         padding: 85px 20px 40px;
 
+    }
+
+    .nutrition-section {
+        padding: 22px;
+    }
+
+    .pillars-grid,
+    .nutrients-grid,
+    .recovery-grid {
+        grid-template-columns: 1fr;
     }
 
 }
@@ -29,6 +341,43 @@
 
         padding: 75px 15px 35px;
 
+    }
+
+    .nutrition-nav {
+        gap: 8px;
+    }
+
+    .nutrition-nav a {
+        padding: 8px 12px;
+        font-size: 0.82rem;
+    }
+
+    .nutrition-section {
+        padding: 18px 16px;
+    }
+
+    .section-heading {
+        gap: 10px;
+    }
+
+    .section-heading h2 {
+        font-size: 1.15rem;
+    }
+
+    .pillar-card,
+    .nutrient-card,
+    .recovery-card {
+        padding: 16px;
+    }
+
+    .nutrition-table th,
+    .nutrition-table td {
+        padding: 12px;
+        font-size: 0.85rem;
+    }
+
+    .nutrition-disclaimer {
+        padding: 14px 16px;
     }
 
 }
