@@ -87,6 +87,17 @@
 
         <!-- Disponible únicamente para el plan VIP -->
         @if (hasAccess('vip')) {
+            <a
+                routerLink="/sedes"
+                routerLinkActive="active-link"
+                ariaCurrentWhenActive="page"
+                (click)="closeMenu()"
+            >
+                <i class="fa-solid fa-location-dot"
+                aria-hidden="true"></i>
+
+                Sedes
+            </a>
 
             <a
                 routerLink="/nutricion"
@@ -94,13 +105,10 @@
                 ariaCurrentWhenActive="page"
                 (click)="closeMenu()"
             >
-                <i
-                    class="fa-solid fa-apple-whole"
-                    aria-hidden="true"
-                ></i>
+                <i class="fa-solid fa-apple-whole"
+                aria-hidden="true"></i>
 
                 Nutrición
-
             </a>
 
         }

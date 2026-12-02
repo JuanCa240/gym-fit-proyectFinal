@@ -1,5 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
-@import '@fortawesome/fontawesome-free/css/all.min.css';
+@import '@fortawesome/fontawesome-free/css/all.min.css'; /*Iconos*/
+@import 'leaflet/dist/leaflet.css'; /*Geolocalizacion*/
 
 :root {
   --bg: #121212;
@@ -38,5 +39,50 @@ html {
     html {
         scroll-behavior: auto;
     }
+
+}
+
+/* Marcadores personalizados de Leaflet */
+
+.gym-marker {
+
+    background: transparent;
+    border: none;
+
+}
+
+.gym-marker-pin {
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--surface);
+    color: var(--yellow);
+
+    border: 2px solid var(--yellow);
+    border-radius: 50% 50% 50% 0;
+
+    transform: rotate(-45deg);
+
+    box-shadow: 0 3px 10px #0005;
+
+}
+
+.gym-marker-pin i {
+
+    transform: rotate(45deg);
+    font-size: 16px;
+
+}
+
+.gym-marker-pin.nearest {
+
+    background: var(--yellow);
+    color: var(--bg);
+    border-color: var(--bg);
 
 }

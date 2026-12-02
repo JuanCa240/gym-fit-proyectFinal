@@ -1,0 +1,208 @@
+<section class="locations-page">
+
+    <!-- ENCABEZADO -->
+    <header class="locations-header">
+
+        <span class="vip-badge">
+            <i class="fa-solid fa-crown"
+               aria-hidden="true"></i>
+            Exclusivo VIP
+        </span>
+
+        <h1>Encuentra tu <span>sede</span></h1>
+
+        <p>
+            Explora nuestras sedes y descubre
+            cuál está más cerca de ti.
+        </p>
+
+    </header>
+
+
+    <!-- BOTONES DE GEOLOCALIZACIÓN -->
+    <div class="location-actions">
+
+        <button
+            type="button"
+            class="btn-location"
+            (click)="getUserLocation()"
+            [disabled]="isLoading"
+        >
+
+            <i
+                class="fa-solid"
+                [class.fa-location-crosshairs]="!isLoading"
+                [class.fa-spinner]="isLoading"
+                [class.fa-spin]="isLoading"
+                aria-hidden="true"
+            ></i>
+
+            {{
+                isLoading
+                    ? 'Obteniendo ubicación...'
+                    : 'Obtener mi ubicación'
+            }}
+
+        </button>
+
+        @if (userLocation || storedLocation) {
+
+            <button
+                type="button"
+                class="btn-clear"
+                (click)="clearLocation()"
+                [disabled]="isLoading"
+            >
+                <i class="fa-solid fa-xmark"
+                   aria-hidden="true"></i>
+
+                Limpiar ubicación
+
+            </button>
+
+        }
+
+    </div>
+
+
+    <!-- MENSAJE DE ERROR -->
+    @if (errorMessage) {
+
+        <div class="location-error" role="alert">
+
+            <i class="fa-solid fa-circle-exclamation"
+               aria-hidden="true"></i>
+
+            {{ errorMessage }}
+
+        </div>
+
+    }
+
+    @if (storageMessage) {
+
+        <div class="location-error" role="alert">
+            {{ storageMessage }}
+        </div>
+
+    }
+
+
+    <!-- SEDE MÁS CERCANA -->
+    @if (nearestLocation; as nearest) {
+
+        <article class="nearest-location"
+                 aria-live="polite">
+
+            <div class="nearest-icon">
+
+                <i class="fa-solid fa-location-dot"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <div class="nearest-info">
+
+               <span class="nearest-label">
+                    {{
+                        isStoredRecommendation
+                            ? 'Última sede recomendada'
+                            : 'Tu sede más cercana'
+                    }}
+                </span>
+
+                <h2>{{ nearest.name }}</h2>
+
+                <p>
+                    {{ nearest.city }} · {{ nearest.address }}
+                </p>
+
+            </div>
+
+            <div class="nearest-distance">
+
+                <strong>
+                    {{ nearest.distance.toFixed(2) }} km
+                </strong>
+
+                <span>
+                    {{
+                        isStoredRecommendation
+                            ? 'Distancia de la última consulta'
+                            : 'Distancia aproximada'
+                    }}
+                </span>
+
+            </div>
+
+            <button
+                type="button"
+                class="btn-focus"
+                (click)="focusLocation(nearest)"
+            >
+                Ver en el mapa
+            </button>
+
+        </article>
+
+    }
+
+
+    <!-- MAPA INTERACTIVO -->
+    <div class="map-wrapper">
+
+        <div
+            #mapContainer
+            class="locations-map"
+            role="region"
+            aria-label="Mapa interactivo de las sedes de TuGym"
+        ></div>
+
+    </div>
+
+
+    <!-- LEYENDA DEL MAPA -->
+    <div class="map-legend">
+
+        <span>
+            <i class="fa-solid fa-location-dot legend-gym"
+               aria-hidden="true"></i>
+            Sedes TuGym
+        </span>
+
+        <span>
+            <i class="fa-solid fa-location-dot legend-nearest"
+               aria-hidden="true"></i>
+            Sede más cercana
+        </span>
+
+        <span>
+            <i class="fa-solid fa-circle legend-user"
+               aria-hidden="true"></i>
+            Tu ubicación
+        </span>
+
+    </div>
+
+
+    <!-- INFORMACIÓN ADICIONAL -->
+    <p class="location-note">
+
+        <i class="fa-solid fa-circle-info"
+           aria-hidden="true"></i>
+
+          Guardamos únicamente tu última sede recomendada
+          y su distancia aproximada en este navegador.
+          No almacenamos tus coordenadas personales.
+          El mapa utiliza servicios de OpenStreetMap.
+
+    </p>
+
+    <p class="location-note">
+
+        Tu ubicación no se almacena en TuGym.
+        El mapa utiliza servicios de OpenStreetMap.
+
+    </p>
+
+</section>
