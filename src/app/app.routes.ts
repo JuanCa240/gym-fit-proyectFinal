@@ -69,4 +69,32 @@ export const routes: Routes = [
                 .then(m => m.Calendar)
     },
 
+    // Página pública de términos y condiciones.
+    {
+        path: 'terminos',
+        loadComponent: () =>
+            import('./features/terms/terms')
+                .then(m => m.Terms)
+    },
+
+    // Guía de nutrición exclusiva del plan VIP.
+    {
+        path: 'nutricion',
+        canActivate: [authGuard, membershipGuard],
+        data: {
+            requiredPlan: 'vip'
+        },
+        loadComponent: () =>
+            import('./features/nutrition/nutrition')
+                .then(m => m.Nutrition)
+    },
+
+    // Página 404 para rutas inexistentes.
+    {
+        path: '**',
+        loadComponent: () =>
+            import('./features/not-found/not-found')
+                .then(m => m.NotFound)
+    }
+
 ];
