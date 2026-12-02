@@ -68,6 +68,21 @@ export class Plans {
     }
   ];
 
+  // Membresías disponibles para activación.
+  readonly availablePlans: MembershipPlan[] = [
+      'basico',
+      'pro'
+  ];
+
+  // Comprueba si una membresía está disponible.
+  isPlanAvailable(planId: string): boolean {
+
+      return this.availablePlans.some(
+          plan => plan === planId
+      );
+
+  }
+
 
   // ==========================================
   // ESTADO DE LA SELECCIÓN
@@ -192,6 +207,11 @@ get activeMembership() {
       plan => plan.id === planId
     );
 
+    // Evita abrir el modal del plan que ya está activo.
+    if (this.activeMembership?.planId === planId) {
+        return;
+    }
+
     if (!isValidPlan) {
       return;
     }
@@ -253,48 +273,44 @@ closeMembershipModal(): void {
 }
 
 // Confirma la activación de la membresía.
-confirmMembership(): void {
+  confirmMembership(): void {
 
-  const planId = this.selectedPlanId;
+      const planId = this.selectedPlanId;
 
-  // Valida el identificador de la membresía.
-  if (
-    planId !== 'basico' &&
-    planId !== 'pro' &&
-    planId !== 'vip'
-  ) {
+      // Valida el identificador de la membresía.
+      if (planId !== 'basico' && planId !== 'pro' && planId !== 'vip') {
+          return;
+      }
 
-    return;
+      // Comprueba si el plan está disponible.
+      if (!this.isPlanAvailable(planId)) {
+          return;
+      }
 
-  }
+      // Comprueba si el usuario ya tiene una membresía.
+      const isChangingPlan = this.activeMembership !== null;
 
-  // Por ahora solo habilitamos el plan Básico.
-  if (planId !== 'basico') {
+      // Activa o reemplaza la membresía existente.
+      const activated = this.membershipService.activateMembership(
+          planId
+      );
 
-    return;
+      if (!activated) {
 
-  }
+          this.closeMembershipModal();
+          this.showLoginModal = true;
 
-    // Activa la membresía mediante el servicio.
-    const activated = this.membershipService.activateMembership(
-      planId
-    );
+          return;
 
-    if (!activated) {
+      }
 
+      // Muestra el mensaje correspondiente.
+      this.membershipMessage = isChangingPlan
+          ? '¡Tu membresía se ha cambiado correctamente!'
+          : '¡Tu membresía se ha activado correctamente!';
+
+      // Cierra el modal.
       this.closeMembershipModal();
-      this.showLoginModal = true;
-
-      return;
-
-    }
-
-    // Muestra el mensaje de confirmación.
-    this.membershipMessage =
-      '¡Tu membresía se ha activado correctamente!';
-
-    // Cierra el modal.
-    this.closeMembershipModal();
 
   }
 }

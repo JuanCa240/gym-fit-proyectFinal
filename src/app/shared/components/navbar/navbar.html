@@ -46,8 +46,7 @@
             Planes
         </a>
 
-        <!-- Disponible únicamente con membresía activa -->
-        @if (membership()) {
+        @if (hasAccess('basico')) {
 
             <a
                 routerLink="/rutinas"
@@ -61,6 +60,26 @@
                 ></i>
 
                 Rutinas
+
+            </a>
+
+        }
+
+        <!-- Disponible desde el plan Pro -->
+        @if (hasAccess('pro')) {
+
+            <a
+                routerLink="/calendario"
+                routerLinkActive="active-link"
+                ariaCurrentWhenActive="page"
+                (click)="closeMenu()"
+            >
+                <i
+                    class="fa-solid fa-calendar-days"
+                    aria-hidden="true"
+                ></i>
+
+                Calendario
 
             </a>
 

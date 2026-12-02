@@ -2,6 +2,7 @@ import { Component, inject, HostListener } from '@angular/core';
 import { RouterLink, Router, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { MembershipService } from '../../../core/services/membership.service';
+import { MembershipPlan } from '../../../core/models/membership.model';
 
 @Component({
     selector: 'app-navbar',
@@ -27,9 +28,7 @@ export class Navbar {
 
     // Signal que contiene el usuario autenticado.
     readonly user = this.authService.user;
-    
-    // Membresía activa del usuario autenticado.
-    readonly membership = this.membershipService.membership;
+
 
     // Indica si el menú móvil está abierto.
     menuOpen: boolean = false;
@@ -37,6 +36,16 @@ export class Navbar {
     // Indica si el menú del usuario está abierto.
     userMenuOpen: boolean = false;
 
+    // ==========================================
+    // PERMISOS DE NAVEGACIÓN
+    // ==========================================
+
+    // Comprueba si el usuario tiene el nivel de membresía requerido.
+    hasAccess(requiredPlan: MembershipPlan): boolean {
+
+        return this.membershipService.hasAccess(requiredPlan);
+
+    }
 
     // ==========================================
     // MENÚ DE NAVEGACIÓN MÓVIL

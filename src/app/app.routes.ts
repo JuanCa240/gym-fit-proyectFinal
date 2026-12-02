@@ -41,13 +41,32 @@ export const routes: Routes = [
                 .then(m => m.Profile)
     },
 
-    // Personalizador de rutinas para usuarios con membresía.
+    // Personalizador de rutinas - Plan Básico o superior.
     {
         path: 'rutinas',
         canActivate: [authGuard, membershipGuard],
+
+        data: {
+            requiredPlan: 'basico'
+        },
+
         loadComponent: () =>
             import('./features/routines/routines')
                 .then(m => m.Routines)
+    },
+
+    // Calendario de entrenamiento - Plan Pro o superior.
+    {
+        path: 'calendario',
+        canActivate: [authGuard, membershipGuard],
+
+        data: {
+            requiredPlan: 'pro'
+        },
+
+        loadComponent: () =>
+            import('./features/calendar/calendar')
+                .then(m => m.Calendar)
     },
 
 ];

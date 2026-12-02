@@ -29,7 +29,8 @@
       <article
       class="plan-card"
       [class.featured]="plan.featured"
-      [class.selected]="selectedPlanId === plan.id">
+      [class.selected]="selectedPlanId === plan.id"
+      [class.active-membership]="activeMembership?.planId === plan.id">
 
         @if (plan.featured) {
           <span class="plan-badge">Más popular</span>
@@ -52,15 +53,17 @@
           type="button"
           class="btn-plan"
           (click)="selectPlan(plan.id)"
+          [disabled]="activeMembership?.planId === plan.id"
           [attr.aria-pressed]="selectedPlanId === plan.id"
         >
-          {{ activeMembership?.planId === plan.id
-          ? 'Membresía activa'
-          : selectedPlanId === plan.id
-            ? 'Seleccionado'
-            : 'Seleccionar' }}
 
-        </button>
+          {{
+              activeMembership?.planId === plan.id
+                  ? 'Membresía activa'
+                  : 'Seleccionar'
+          }}
+
+      </button>
 
       </article>
     }
@@ -182,13 +185,26 @@
         </div>
 
         <h2 id="activation-modal-title">
-          ¡Comienza tu experiencia!
+          {{
+            activeMembership
+            ? '¡Cambia tu membresía!'
+            : '¡Comienza tu experiencia!'
+          }}
         </h2>
 
         <p>
-          Estás a punto de activar la membresía
-          <strong>{{ plan.name }}</strong>.
-        </p>
+          @if (activeMembership) {
+
+              Estás a punto de cambiar tu membresía al plan
+              <strong>{{ plan.name }}</strong>.
+
+          } @else {
+
+              Estás a punto de activar la membresía
+              <strong>{{ plan.name }}</strong>.
+
+          }
+      </p>
 
         <div class="membership-price">
           {{ plan.price.toLocaleString('es-CO') }}
@@ -213,13 +229,19 @@
           <button
             type="button"
             class="modal-login"
-            [disabled]="plan.id !== 'basico'"
+            [disabled]="!isPlanAvailable(plan.id)"
             (click)="confirmMembership()"
-          >
-            {{ plan.id === 'basico'
-              ? 'Activar membresía'
-              : 'Próximamente' }}
-          </button>
+        >
+
+            {{
+                !isPlanAvailable(plan.id)
+                    ? 'Próximamente'
+                    : activeMembership
+                        ? 'Cambiar membresía'
+                        : 'Activar membresía'
+            }}
+
+        </button>
 
           <button
             type="button"
