@@ -54,8 +54,14 @@
         <ul>
           <li><a routerLink="/">Inicio</a></li>
           <li><a routerLink="/" fragment="planes">Membresías</a></li>
-          <li><span>Nuestras sedes</span></li>
-          <li><span>Rutinas</span></li>
+
+          @if (hasAccess('vip')) {
+            <li><a routerLink="/sedes">Nuestras sedes</a></li>
+          }
+
+          @if (hasAccess('basico')) {
+            <li><a routerLink="/rutinas">Rutinas</a></li>
+          }
         </ul>
 
       </div>
